@@ -1,23 +1,57 @@
 # Plan: alinear el portfolio con el CV y LinkedIn
 
-Fecha: 2026-12-01 · Estado: propuesta, sin cambios aplicados al código
+Fecha: 2026-12-01 · Estado: implementado en el PR #8, pendiente de revisión y merge; quedan los puntos de "Qué queda por hacer"
 
-## Estado de la implementación (2026-12-01)
+## Dónde lo dejé (2026-12-01)
 
-Rama `feat/align-portfolio-with-cv`. Hecho: sección 4.1 (titular y ubicación), 4.2 (resumen del CV y una línea personal), 4.4 (experiencia), 4.5 (proyectos), 4.6 (skills), 4.7 (educación, certificaciones e idiomas), 4.8, 4.9 (parcial), 5.1 y 5.2 (parcial).
+- **Rama:** `feat/align-portfolio-with-cv`, subida a GitHub. **PR:** #8 hacia `main`.
+- **Dependencia:** la rama cuelga de `ci/github-workflows` (PR #7). Hay que fusionar #7 antes que #8, porque `main` no pasa `pnpm run lint` sin el arreglo de `provider.tsx` que lleva #7. No existe la rama `dev`; el repo trabaja con ramas cortas hacia `main`.
+- **Último commit:** `ff6f5e4`. El CI y Vercel pasaron en la primera tanda de commits; el último push no se había comprobado al cerrar.
+- **Verificado en local** sobre el estado final: `tsc`, `pnpm run lint` (0 errores) y `pnpm run build`; contenido renderizado, título, descripción, JSON-LD, `robots.txt`, `sitemap.xml` y la imagen OG.
+- **No verificado:** el aspecto en un navegador (botón de CV y hero, versión en español, modo oscuro, móvil).
 
-Pendiente y por qué:
+### Hecho en el PR #8
 
-| Pendiente | Motivo |
+| Commit | Contenido |
 |---|---|
-| CV descargable en español | Solo existe el CV en inglés; el sitio en español enlaza ese PDF y lo indica en el botón |
-| Teléfono | Decidido: no se publica. Se eliminó de los datos y el PDF descargable se generó sin él |
-| Sección de trayectoria (línea de tiempo) | Opcional; el contexto de ventas ya está en "Sobre mí" |
-| Rutas `/en` y `/es` | Cambio de arquitectura; se hace en un PR aparte |
-| Alinear LinkedIn con el CV | Son cambios en el perfil de LinkedIn, que hace Rubén (sección 6) |
-| Logos de DBR y Freelance | Sin archivos; se muestran las iniciales |
-| Webs freelance reales como proyectos | Falta permiso de los clientes |
-| `content/*.mdx` de plantilla | Limpieza opcional, no aplicada |
+| `a4f24aa` | Bugs de i18n, textos hardcodeados, `mailto` roto, teléfono eliminado de los datos, typos |
+| `0ad60cd` | Perfil, experiencia (Freelance, DBR, Sector Alarm) y educación según el CV |
+| `6770cc9` | Skills agrupadas, con las anteriores en "También he trabajado con" |
+| `2a9572b` | Proyectos: RitualKiller reescrito, Transferir y Homelab nuevos, los demás como proyectos de práctica |
+| `5ac8cab` | Certificaciones e idiomas |
+| `6e1dd33` | SEO: metadatos, JSON-LD, sitemap y robots |
+| `a0cdb7d` | Contexto de LinkedIn (Laravel, disponibilidad, ventas, IA, skills de Microsoft) y CV descargable sin teléfono |
+| `1354b16`, `285a28d`, `ff6f5e4` | README y este plan |
+
+### Decisiones tomadas
+
+- Cuando el CV y LinkedIn discrepan, gana el CV. Por eso se quitó el certificado de Codecademy (el CV solo lista CS50 AI).
+- Sector Alarm se mantiene tal como estaba (mayo – octubre 2024).
+- El teléfono no se publica en ningún sitio, porque el repo es público.
+- El nombre lleva tilde ("Rubén"), como en el CV.
+- Los proyectos ficticios se mantienen, etiquetados como proyectos de práctica.
+
+## Qué queda por hacer
+
+| Pendiente | Quién | Notas |
+|---|---|---|
+| Revisar la vista previa de Vercel del PR #8 | Rubén | Hero, botón de CV, español, modo oscuro y móvil |
+| Fusionar #7 y después #8 | Rubén | Con merge commit; después sincronizar la rama de trabajo con `main` |
+| Cambios en LinkedIn | Rubén | Fechas, número de webs, nivel de inglés, tildes y erratas exactas de la sección 6 |
+| Fechas reales de Sector Alarm | Rubén | Portfolio: may. – oct. 2024; LinkedIn: may. 2024 – feb. 2025 |
+| URL de Seragro S.C.A. y permiso del cliente | Rubén | Para añadir la web freelance como proyecto |
+| CV en español | Rubén aporta el contenido | Hoy el sitio en español enlaza el PDF en inglés. Ver nota técnica abajo |
+| Rutas `/en` y `/es` | PR aparte | SEO por idioma: `generateMetadata`, `hreflang` y `lang` en servidor; es el cambio más grande |
+| Logos de DBR y Freelance | Rubén | Sin archivos; se muestran las iniciales |
+| Imagen OG con el avatar vacío en local | Por investigar | Carga `me.webp` desde la URL de producción; no se tocó ese código y no se ha comprobado en producción |
+| Sección de trayectoria (línea de tiempo) | Opcional | El contexto de ventas ya está en "Sobre mí" |
+| Borrar `content/*.mdx` de plantilla | Opcional | Siete artículos con autor "John Doe" que ninguna ruta usa |
+
+### Notas técnicas para retomar
+
+- Gestor de paquetes: **pnpm**. El repo también trae `package-lock.json`, pero no se debe usar npm.
+- Para repetir el PDF sin teléfono (por ejemplo, el CV en español): se hizo con PyMuPDF, borrando la línea de contacto con una redacción real y volviéndola a escribir sin el teléfono (Calibri, porque la fuente embebida no tiene mapeo Unicode). Hay que comprobar después que el número no está en el texto extraído ni en el contenido de la página. Los scripts estaban en el directorio temporal de la sesión y no se guardaron en el repo.
+- Hay un documento de Docs vacío (solo esquema) creado al principio: https://claude.ai/artifact/4EED661NjJdWXNkSUe1EYv. Se puede borrar.
 
 ## 1. Objetivo y principios
 
