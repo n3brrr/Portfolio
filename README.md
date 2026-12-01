@@ -4,7 +4,7 @@
 
 # Portfolio
 
-**Rubén Torres · FullStack Developer**
+**Rubén Torres · Full Stack Developer**
 
 Portfolio personal, _mobile-first_, para presentar experiencia, proyectos, hackathons y contacto en **español e inglés**, con modo claro y oscuro.
 
@@ -43,7 +43,7 @@ No tiene backend propio ni base de datos: es un sitio estático generado por Nex
 
 | Área                 | Qué ofrece                                                                                                                                 |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| **Contenido**        | Experiencia laboral, formación, proyectos, hackathons, skills y datos de contacto definidos en `src/data/resume.tsx`.                      |
+| **Contenido**        | Experiencia laboral, formación, certificaciones, idiomas, proyectos, hackathons, skills y datos de contacto definidos en `src/data/resume.tsx`.                      |
 | **Idiomas**          | Interfaz en **español e inglés** con un selector en el dock de navegación. Los textos de la UI están en `src/i18n/translations.ts`.        |
 | **Tema**             | Modo claro y oscuro con `next-themes` y un selector propio.                                                                                |
 | **Animaciones**      | Entradas con desenfoque (Magic UI), fondo de cuadrícula animado y scroll suave con Lenis.                                                  |
@@ -94,7 +94,7 @@ pnpm dev   # http://localhost:3000
 
 | Qué cambiar                         | Dónde                                                                 |
 | ----------------------------------- | --------------------------------------------------------------------- |
-| Datos personales, experiencia, proyectos, hackathons, skills, contacto | `src/data/resume.tsx` (versiones `DATA_EN` y `DATA_ES`)     |
+| Datos personales, experiencia, certificaciones, idiomas, proyectos, hackathons, skills, contacto | `src/data/resume.tsx` (versiones `DATA_EN` y `DATA_ES`)     |
 | Textos de la interfaz               | `src/i18n/translations.ts`                                            |
 | Idiomas disponibles                 | `src/i18n/config.ts`                                                  |
 | Artículos                           | `content/*.mdx`                                                       |
@@ -138,7 +138,7 @@ Portfolio/
 ├── src/
 │   ├── app/               # Rutas de Next.js (layout, página principal, 404, Open Graph)
 │   ├── components/
-│   │   ├── section/       # Secciones de la página (trabajo, proyectos, hackathons, contacto)
+│   │   ├── section/       # Secciones de la página (trabajo, certificaciones, skills, proyectos, hackathons, contacto)
 │   │   ├── magicui/       # Efectos de animación (Magic UI)
 │   │   ├── ui/            # Primitivas de interfaz (estilo shadcn/ui)
 │   │   └── mdx/           # Componentes para el contenido MDX

@@ -30,7 +30,7 @@ export default function HackathonsSection() {
               {t.hackathons.title}
             </h2>
             <p className="text-muted-foreground md:text-lg/relaxed lg:text-base/relaxed xl:text-lg/relaxed text-balance text-center">
-              {t.hackathons.description.replace("{count}", String(data.hackathons.length))}
+              {t.hackathons.description}
             </p>
           </div>
         </div>

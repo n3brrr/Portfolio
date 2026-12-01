@@ -8,10 +8,12 @@ import { useI18n } from "@/i18n/provider";
 import Link from "next/link";
 import Markdown from "react-markdown";
 import ContactSection from "@/components/section/contact-section";
+import CredentialsSection from "@/components/section/credentials-section";
 import HackathonsSection from "@/components/section/hackathons-section";
 import ProjectsSection from "@/components/section/projects-section";
+import SkillsSection from "@/components/section/skills-section";
 import WorkSection from "@/components/section/work-section";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 
 const BLUR_FADE_DELAY = 0.04;
 
@@ -35,6 +37,12 @@ export default function HomeContent() {
                 delay={BLUR_FADE_DELAY}
                 text={data.description}
               />
+              <BlurFade delay={BLUR_FADE_DELAY * 2}>
+                <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
+                  <MapPin className="size-4" aria-hidden />
+                  {data.location}
+                </p>
+              </BlurFade>
             </div>
             <BlurFade delay={BLUR_FADE_DELAY} className="order-1 md:order-2">
               <Avatar className="size-24 md:size-32 border rounded-full shadow-lg ring-4 ring-muted">
@@ -118,29 +126,11 @@ export default function HomeContent() {
           </div>
         </div>
       </section>
+      <section id="credentials">
+        <CredentialsSection />
+      </section>
       <section id="skills">
-        <div className="flex min-h-0 flex-col gap-y-4">
-          <BlurFade delay={BLUR_FADE_DELAY * 9}>
-            <h2 className="text-xl font-bold">{t.skills.title}</h2>
-          </BlurFade>
-          <div className="flex flex-wrap gap-2">
-            {data.skills.map((skill, id) => (
-              <BlurFade
-                key={skill.name}
-                delay={BLUR_FADE_DELAY * 10 + id * 0.05}
-              >
-                <div className="border bg-background border-border ring-2 ring-border/20 rounded-xl h-8 w-fit px-4 flex items-center gap-2">
-                  {skill.icon && (
-                    <skill.icon className="size-4 rounded overflow-hidden object-contain" />
-                  )}
-                  <span className="text-foreground text-sm font-medium">
-                    {skill.name}
-                  </span>
-                </div>
-              </BlurFade>
-            ))}
-          </div>
-        </div>
+        <SkillsSection />
       </section>
       <section id="projects">
         <BlurFade delay={BLUR_FADE_DELAY * 11}>
