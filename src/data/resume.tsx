@@ -16,16 +16,102 @@ import { MySQL } from "@/components/ui/svgs/mysql";
 import { MongoDB } from "@/components/ui/svgs/mongodb";
 import { Vite } from "@/components/ui/svgs/vite";
 
-export const DATA_EN = {
-  name: "Ruben Torres",
+type IconComponent = React.ComponentType<{ className?: string }>;
+
+export interface Skill {
+  name: string;
+  icon: IconComponent;
+}
+
+export interface Social {
+  name: string;
+  url: string;
+  icon: IconComponent;
+  navbar: boolean;
+}
+
+export interface WorkRole {
+  title: string;
+  start: string;
+  end?: string;
+}
+
+export interface Work {
+  company: string;
+  href?: string;
+  location: string;
+  logoUrl: string;
+  badges: readonly string[];
+  /** Most recent role first. */
+  roles: readonly WorkRole[];
+  /** Markdown. */
+  description: string;
+}
+
+export interface Education {
+  school: string;
+  href: string;
+  degree: string;
+  logoUrl: string;
+  start: string;
+  end: string;
+}
+
+export interface ProjectLink {
+  type: string;
+  href: string;
+  icon: React.ReactNode;
+}
+
+export interface Project {
+  title: string;
+  href: string;
+  dates: string;
+  description: string;
+  technologies: readonly string[];
+  links: readonly ProjectLink[];
+  image: string;
+}
+
+export interface Hackathon {
+  title: string;
+  dates: string;
+  location: string;
+  description: string;
+  image: string;
+  links: readonly { title: string; href: string; icon: React.ReactNode }[];
+}
+
+export interface ResumeData {
+  name: string;
+  initials: string;
+  url: string;
+  location: string;
+  description: string;
+  summary: string;
+  avatarUrl: string;
+  skills: readonly Skill[];
+  navbar: readonly { href: string; icon: IconComponent }[];
+  contact: {
+    email: string;
+    social: Record<string, Social>;
+  };
+  work: readonly Work[];
+  education: readonly Education[];
+  projects: readonly Project[];
+  hackathons: readonly Hackathon[];
+}
+
+export const DATA_EN: ResumeData = {
+  name: "Rubén Torres",
   initials: "RT",
   url: "https://rubentorres.vercel.app",
-  location: "Malaga, Spain",
-  locationLink: "https://www.google.com/maps/place/Malaga",
-  description:
-    "FullStack Developer, passionate about building cool stuff and helping people.",
-  summary:
-    "I am a FullStack Developer with experience in building web applications. I am passionate about learning new technologies and building cool stuff. I am also a very active person and enjoy playing sports.",
+  location: "Málaga, Spain · Remote (CET)",
+  description: "Full Stack Developer · React, TypeScript, Node.js",
+  summary: [
+    "Full Stack Developer (React, TypeScript, Node.js, PostgreSQL) who ships production software: an internal inventory app built inside a 200-person company's IT team and freelance sites that grew a client's traffic from ~100–200 to 5,000+ monthly visits. Builds with AI agents under close review and CI.",
+    "Outside of work I run a small homelab of self-hosted services, and I'm a very active person who enjoys playing sports.",
+  ].join("\n\n"),
   avatarUrl: "/me.webp",
   skills: [
     { name: "React", icon: ReactLight },
@@ -72,23 +158,68 @@ export const DATA_EN = {
 
   work: [
     {
+      company: "Freelance",
+      location: "Málaga, Spain (remote)",
+      logoUrl: "",
+      badges: [
+        "Astro",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Cloudflare Pages",
+      ],
+      roles: [{ title: "Full Stack Developer (part-time)", start: "May 2026" }],
+      description: [
+        "- Designed, built and deployed websites for a B2B company and a barbershop (Astro, React, TypeScript, Tailwind CSS) on Cloudflare Pages, with Lighthouse scores of 99 and 97, owning requirements and delivery end to end.",
+        "- B2B site: grew monthly traffic from ~100–200 to 5,000+ visits after the relaunch, generating more sales inquiries.",
+        "- Barbershop site: online bookings up 35%+ according to Google Business Profile.",
+      ].join("\n"),
+    },
+    {
+      company: "DBR Automation S.L.",
+      location: "Málaga, Spain",
+      logoUrl: "",
+      badges: [
+        "React",
+        "TypeScript",
+        "Laravel",
+        "Docker",
+        "Microsoft Graph API",
+        "Azure",
+        "Python",
+        "PowerShell",
+      ],
+      roles: [
+        { title: "Junior IT", start: "June 2026", end: "November 2026" },
+        { title: "IT Intern", start: "April 2026", end: "June 2026" },
+      ],
+      description: [
+        "Industrial automation company (~200 employees). Hired full-time after the internship.",
+        "",
+        "- Built, as sole developer, an internal asset-inventory app that maps 100+ devices to their users across multiple sites, used by IT and HR.",
+        "- Synced device and user data automatically from Intune and Entra ID through the Microsoft Graph API and wrote assignments to the company's SAP asset records.",
+        "- First built in React and TypeScript, then migrated to Laravel to integrate it with the company intranet and meet its security requirements.",
+        "- Replaced a spreadsheet that tracked only IMEI and serial numbers, cutting device lookups by up to ~20 minutes each; shipped with Docker after senior code review.",
+        "- Systems work: migrated 150+ devices to Azure and Intune, automated imaging with Python and PowerShell (~3 h saved per machine) and helped respond to a ransomware incident.",
+      ].join("\n"),
+    },
+    {
       company: "Sector Alarm",
       href: "https://sectoralarm.es/",
-      badges: [],
-      location: "Malaga, Spain",
-      title: "Security Analyst",
+      location: "Málaga, Spain",
       logoUrl: "SectorAlarm-logo.webp",
-      start: "May 2024",
-      end: "October 2024",
-      description:
-        "Monitored and analyzed security events and incidents.",
+      badges: [],
+      roles: [
+        { title: "Security Analyst", start: "May 2024", end: "October 2024" },
+      ],
+      description: "Monitored and analyzed security events and incidents.",
     },
   ],
   education: [
     {
       school: "Cesur",
       href: "https://cesurformacion.com/",
-      degree: "Higher Degree in Web Application Development",
+      degree: "Associate-level degree in Web Application Development",
       logoUrl: "cesur-logo.webp",
       start: "2024",
       end: "2026",
@@ -96,7 +227,7 @@ export const DATA_EN = {
     {
       school: "Medac",
       href: "https://medac.es",
-      degree: "Vocational Degree in Computer Systems and Networks",
+      degree: "Vocational diploma in IT Systems and Networks",
       logoUrl: "medac-logo.webp",
       start: "2022",
       end: "2024",
@@ -107,7 +238,6 @@ export const DATA_EN = {
       title: "Aura Store",
       href: "https://aurastore-one.vercel.app/",
       dates: "2026",
-      active: true,
       description:
         "Aura Store is an e-commerce website for a fictional brand that sells spiritual products.",
       technologies: [
@@ -131,13 +261,11 @@ export const DATA_EN = {
         },
       ],
       image: "Preview-AuraStore.webp",
-      video: "",
     },
     {
       title: "CineMaster",
       href: "https://cinemasters.vercel.app/",
       dates: "June 2025",
-      active: true,
       description:
         "CineMaster is a movie app that helps you find movies to watch.",
       technologies: ["Vite.js", "Typescript", "React", "TailwindCSS"],
@@ -154,13 +282,11 @@ export const DATA_EN = {
         },
       ],
       image: "Preview-Cinemaster.webp",
-      video: "",
     },
     {
       title: "Terral Studio",
       href: "https://terral-studio.vercel.app/",
       dates: "2026",
-      active: true,
       description:
         "Terral Studio is a website for a fictional architecture studio based in Malaga, Spain.",
       technologies: ["Astro", "Typescript", "React", "TailwindCSS"],
@@ -177,13 +303,11 @@ export const DATA_EN = {
         },
       ],
       image: "Preview-TerralStudio.webp",
-      video: "",
     },
     {
       title: "RitualKiller",
       href: "https://ritualkiller.vercel.app/",
       dates: "2025",
-      active: true,
       description:
         "RitualKiller is a gamified habit tracker that helps you build healthy habits through streaks, rewards, and challenges.",
       technologies: [
@@ -206,7 +330,6 @@ export const DATA_EN = {
         },
       ],
       image: "Preview-RitualKiller.webp",
-      video: "",
     },
   ],
   hackathons: [
@@ -217,25 +340,21 @@ export const DATA_EN = {
       description:
         "Developed a web application which helped people to find shelters of animals in Spain.",
       image: "Hackaton1-organizator.webp",
-      links: [] as readonly {
-        title: string;
-        href: string;
-        icon: React.ReactNode;
-      }[],
+      links: [],
     },
   ],
-} as const;
+};
 
-export const DATA_ES = {
-  name: "Ruben Torres",
+export const DATA_ES: ResumeData = {
+  name: "Rubén Torres",
   initials: "RT",
   url: "https://rubentorres.vercel.app",
-  location: "Málaga, España",
-  locationLink: "https://www.google.com/maps/place/Malaga",
-  description:
-    "Desarrollador FullStack, apasionado por crear cosas geniales y ayudar a la gente.",
-  summary:
-    "Soy Desarrollador FullStack con experiencia en la creación de aplicaciones web. Me apasiona aprender nuevas tecnologías y crear cosas increíbles. También soy una persona muy activa y disfruto haciendo deporte.",
+  location: "Málaga, España · Remoto (CET)",
+  description: "Full Stack Developer · React, TypeScript, Node.js",
+  summary: [
+    "Full Stack Developer (React, TypeScript, Node.js, PostgreSQL) que despliega software en producción: una app interna de inventario dentro del equipo de IT de una empresa de unas 200 personas y webs freelance que llevaron el tráfico de un cliente de ~100–200 a más de 5.000 visitas mensuales. Trabaja con agentes de IA bajo revisión exhaustiva y CI.",
+    "Fuera del trabajo mantengo un pequeño homelab con servicios autoalojados, y soy una persona muy activa que disfruta haciendo deporte.",
+  ].join("\n\n"),
   avatarUrl: "/me.webp",
   skills: [
     { name: "React", icon: ReactLight },
@@ -282,23 +401,74 @@ export const DATA_ES = {
 
   work: [
     {
+      company: "Freelance",
+      location: "Málaga, España (remoto)",
+      logoUrl: "",
+      badges: [
+        "Astro",
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Cloudflare Pages",
+      ],
+      roles: [
+        { title: "Full Stack Developer (media jornada)", start: "mayo 2026" },
+      ],
+      description: [
+        "- Diseñé, construí y desplegué webs para una empresa B2B y una barbería (Astro, React, TypeScript, Tailwind CSS) en Cloudflare Pages, con puntuaciones de Lighthouse de 99 y 97, responsabilizándome de los requisitos y de la entrega de principio a fin.",
+        "- Web B2B: el tráfico mensual pasó de ~100–200 a más de 5.000 visitas tras el relanzamiento, generando más consultas comerciales.",
+        "- Web de la barbería: las reservas online subieron más de un 35 % según Google Business Profile.",
+      ].join("\n"),
+    },
+    {
+      company: "DBR Automation S.L.",
+      location: "Málaga, España",
+      logoUrl: "",
+      badges: [
+        "React",
+        "TypeScript",
+        "Laravel",
+        "Docker",
+        "Microsoft Graph API",
+        "Azure",
+        "Python",
+        "PowerShell",
+      ],
+      roles: [
+        { title: "Junior IT", start: "junio 2026", end: "noviembre 2026" },
+        { title: "Prácticas de IT", start: "abril 2026", end: "junio 2026" },
+      ],
+      description: [
+        "Empresa de automatización industrial (~200 empleados). Contratado a tiempo completo tras las prácticas.",
+        "",
+        "- Construí, como único desarrollador, una app interna de inventario de activos que relaciona más de 100 dispositivos con sus usuarios en varias sedes, usada por IT y RR. HH.",
+        "- Sincronicé automáticamente los datos de dispositivos y usuarios desde Intune y Entra ID mediante la Microsoft Graph API y escribí las asignaciones en los registros de activos SAP de la empresa.",
+        "- Primero la desarrollé en React y TypeScript y después la migré a Laravel para integrarla con la intranet de la empresa y cumplir sus requisitos de seguridad.",
+        "- Sustituí una hoja de cálculo que solo registraba IMEI y números de serie, reduciendo hasta ~20 minutos cada búsqueda de dispositivo; la desplegué con Docker tras la revisión de código de un senior.",
+        "- Trabajo de sistemas: migré más de 150 dispositivos a Azure e Intune, automaticé el imaging con Python y PowerShell (~3 h ahorradas por equipo) y ayudé a responder a un incidente de ransomware.",
+      ].join("\n"),
+    },
+    {
       company: "Sector Alarm",
       href: "https://sectoralarm.es/",
-      badges: [],
       location: "Málaga, España",
-      title: "Analista de Seguridad",
       logoUrl: "SectorAlarm-logo.webp",
-      start: "mayo 2024",
-      end: "octubre 2024",
-      description:
-        "Monitorizaba y analizaba eventos e incidentes de seguridad.",
+      badges: [],
+      roles: [
+        {
+          title: "Analista de Seguridad",
+          start: "mayo 2024",
+          end: "octubre 2024",
+        },
+      ],
+      description: "Monitorizaba y analizaba eventos e incidentes de seguridad.",
     },
   ],
   education: [
     {
       school: "Cesur",
       href: "https://cesurformacion.com/",
-      degree: "Grado Superior en Desarrollo de Aplicaciones Web",
+      degree: "Técnico Superior en Desarrollo de Aplicaciones Web",
       logoUrl: "cesur-logo.webp",
       start: "2024",
       end: "2026",
@@ -306,7 +476,7 @@ export const DATA_ES = {
     {
       school: "Medac",
       href: "https://medac.es",
-      degree: "Grado Medio en Sistemas Microinformáticos y Redes",
+      degree: "Técnico en Sistemas Microinformáticos y Redes",
       logoUrl: "medac-logo.webp",
       start: "2022",
       end: "2024",
@@ -317,7 +487,6 @@ export const DATA_ES = {
       title: "Aura Store",
       href: "https://aurastore-one.vercel.app/",
       dates: "2026",
-      active: true,
       description:
         "Aura Store es una tienda online de una marca ficticia que vende productos espirituales.",
       technologies: [
@@ -341,13 +510,11 @@ export const DATA_ES = {
         },
       ],
       image: "Preview-AuraStore.webp",
-      video: "",
     },
     {
       title: "CineMaster",
       href: "https://cinemasters.vercel.app/",
       dates: "junio 2025",
-      active: true,
       description:
         "CineMaster es una aplicación de películas que te ayuda a encontrar qué ver.",
       technologies: ["Vite.js", "Typescript", "React", "TailwindCSS"],
@@ -364,13 +531,11 @@ export const DATA_ES = {
         },
       ],
       image: "Preview-Cinemaster.webp",
-      video: "",
     },
     {
       title: "Terral Studio",
       href: "https://terral-studio.vercel.app/",
       dates: "2026",
-      active: true,
       description:
         "Terral Studio es la web de un estudio de arquitectura ficticio con sede en Málaga, España.",
       technologies: ["Astro", "Typescript", "React", "TailwindCSS"],
@@ -387,13 +552,11 @@ export const DATA_ES = {
         },
       ],
       image: "Preview-TerralStudio.webp",
-      video: "",
     },
     {
       title: "RitualKiller",
       href: "https://ritualkiller.vercel.app/",
       dates: "2025",
-      active: true,
       description:
         "RitualKiller es un rastreador de hábitos gamificado que te ayuda a crear hábitos saludables mediante rachas, recompensas y desafíos.",
       technologies: [
@@ -416,7 +579,6 @@ export const DATA_ES = {
         },
       ],
       image: "Preview-RitualKiller.webp",
-      video: "",
     },
   ],
   hackathons: [
@@ -427,14 +589,10 @@ export const DATA_ES = {
       description:
         "Desarrollamos una aplicación web que ayudaba a la gente a encontrar refugios de animales en España.",
       image: "Hackaton1-organizator.webp",
-      links: [] as readonly {
-        title: string;
-        href: string;
-        icon: React.ReactNode;
-      }[],
+      links: [],
     },
   ],
-} as const;
+};
 
 // Backwards compat: default DATA is English
 export const DATA = DATA_EN;
@@ -445,4 +603,3 @@ export function getResumeData(locale: string) {
   return locale === "es" ? DATA_ES : DATA_EN;
 }
 
-export type ResumeData = typeof DATA_EN;
