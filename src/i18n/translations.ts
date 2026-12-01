@@ -5,7 +5,6 @@ export const translations = {
     nav: {
       home: "Home",
       theme: "Theme",
-      language: "Language",
       switchTo: "Switch to Spanish",
     },
     hero: {
@@ -29,12 +28,13 @@ export const translations = {
       title: "Check out my latest work",
       description:
         "I've worked on a variety of projects, from simple websites to complex web applications. Here are a few of my favorites.",
+      open: "Open {title}",
     },
     hackathons: {
       badge: "Hackathons",
       title: "I like building things",
       description:
-        "During my time studying, I attended {count}+ hackathons. People from around the country would come together and build incredible things in 2-3 days. It was eye-opening to see the endless possibilities brought to life by a group of motivated and passionate individuals.",
+        "During my time studying, I took part in hackathons, where people from around the country come together and build incredible things in 2-3 days. It was eye-opening to see the endless possibilities brought to life by a group of motivated and passionate individuals.",
     },
     contact: {
       badge: "Contact",
@@ -42,12 +42,17 @@ export const translations = {
       prefix: "Want to chat? Just",
       link: "send me an email",
     },
+    notFound: {
+      title: "Page Not Found",
+      description:
+        "The page you're looking for doesn't exist or may have been moved.",
+      home: "Go to Home",
+    },
   },
   es: {
     nav: {
       home: "Inicio",
       theme: "Tema",
-      language: "Idioma",
       switchTo: "Cambiar a inglés",
     },
     hero: {
@@ -71,18 +76,25 @@ export const translations = {
       title: "Descubre mis últimos trabajos",
       description:
         "He trabajado en una gran variedad de proyectos, desde sitios web simples hasta aplicaciones web complejas. Aquí tienes algunos de mis favoritos.",
+      open: "Abrir {title}",
     },
     hackathons: {
       badge: "Hackathones",
       title: "Me gusta construir cosas",
       description:
-        "Durante mis estudios, participé en {count}+ hackathones. Gente de todo el país se reunía para construir cosas increíbles en 2-3 días. Fue revelador ver las infinitas posibilidades que cobraban vida gracias a un grupo de personas motivadas y apasionadas.",
+        "Durante mis estudios, participé en hackathones, donde gente de todo el país se reúne para construir cosas increíbles en 2-3 días. Fue revelador ver las infinitas posibilidades que cobraban vida gracias a un grupo de personas motivadas y apasionadas.",
     },
     contact: {
       badge: "Contacto",
       title: "Ponte en Contacto",
       prefix: "¿Quieres charlar? Solo",
       link: "envíame un email",
+    },
+    notFound: {
+      title: "Página no encontrada",
+      description:
+        "La página que buscas no existe o puede haberse movido.",
+      home: "Ir al inicio",
     },
   },
 } as const;

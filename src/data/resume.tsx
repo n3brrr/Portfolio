@@ -43,10 +43,9 @@ export const DATA_EN = {
     { name: "C++", icon: Csharp },
     { name: "Vite", icon: Vite },
   ],
-  navbar: [{ href: "/", icon: HomeIcon, label: "Home" }],
+  navbar: [{ href: "/", icon: HomeIcon }],
   contact: {
     email: "rubentorresdev@gmail.com",
-    tel: "+671269932",
     social: {
       GitHub: {
         name: "GitHub",
@@ -64,7 +63,7 @@ export const DATA_EN = {
       },
       email: {
         name: "Send Email",
-        url: "mailto:[rubentorresdev@gmail.com]",
+        url: "mailto:rubentorresdev@gmail.com",
         icon: Icons.email,
         navbar: true,
       },
@@ -82,7 +81,7 @@ export const DATA_EN = {
       start: "May 2024",
       end: "October 2024",
       description:
-        "I use to monitorize and analyze security events and incidents.",
+        "Monitored and analyzed security events and incidents.",
     },
   ],
   education: [
@@ -163,7 +162,7 @@ export const DATA_EN = {
       dates: "2026",
       active: true,
       description:
-        "Terral Studio is a web from a ficticious architecture studio based in Malaga, Spain.",
+        "Terral Studio is a website for a fictional architecture studio based in Malaga, Spain.",
       technologies: ["Astro", "Typescript", "React", "TailwindCSS"],
       links: [
         {
@@ -254,10 +253,9 @@ export const DATA_ES = {
     { name: "C++", icon: Csharp },
     { name: "Vite", icon: Vite },
   ],
-  navbar: [{ href: "/", icon: HomeIcon, label: "Inicio" }],
+  navbar: [{ href: "/", icon: HomeIcon }],
   contact: {
     email: "rubentorresdev@gmail.com",
-    tel: "+671269932",
     social: {
       GitHub: {
         name: "GitHub",
@@ -275,7 +273,7 @@ export const DATA_ES = {
       },
       email: {
         name: "Enviar Email",
-        url: "mailto:[rubentorresdev@gmail.com]",
+        url: "mailto:rubentorresdev@gmail.com",
         icon: Icons.email,
         navbar: true,
       },
@@ -293,7 +291,7 @@ export const DATA_ES = {
       start: "mayo 2024",
       end: "octubre 2024",
       description:
-        "Me encargaba de monitorizar y analizar eventos e incidentes de seguridad.",
+        "Monitorizaba y analizaba eventos e incidentes de seguridad.",
     },
   ],
   education: [
