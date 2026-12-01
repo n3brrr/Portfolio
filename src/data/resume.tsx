@@ -62,6 +62,18 @@ export interface Education {
   end: string;
 }
 
+export interface Certification {
+  name: string;
+  issuer: string;
+  date: string;
+  href?: string;
+}
+
+export interface Language {
+  name: string;
+  level: string;
+}
+
 export interface ProjectLink {
   type: string;
   href: string;
@@ -106,6 +118,8 @@ export interface ResumeData {
   };
   work: readonly Work[];
   education: readonly Education[];
+  certifications: readonly Certification[];
+  languages: readonly Language[];
   projects: readonly Project[];
   hackathons: readonly Hackathon[];
 }
@@ -284,6 +298,18 @@ export const DATA_EN: ResumeData = {
       start: "2022",
       end: "2024",
     },
+  ],
+  certifications: [
+    {
+      name: "CS50's Introduction to AI with Python",
+      issuer: "Harvard University (edX)",
+      date: "2026",
+      href: "https://cs50.harvard.edu/ai/",
+    },
+  ],
+  languages: [
+    { name: "English", level: "Professional working proficiency" },
+    { name: "Spanish", level: "Native" },
   ],
   projects: [
     {
@@ -588,6 +614,18 @@ export const DATA_ES: ResumeData = {
       start: "2022",
       end: "2024",
     },
+  ],
+  certifications: [
+    {
+      name: "CS50's Introduction to AI with Python",
+      issuer: "Harvard University (edX)",
+      date: "2026",
+      href: "https://cs50.harvard.edu/ai/",
+    },
+  ],
+  languages: [
+    { name: "Inglés", level: "Nivel profesional de trabajo" },
+    { name: "Español", level: "Nativo" },
   ],
   projects: [
     {

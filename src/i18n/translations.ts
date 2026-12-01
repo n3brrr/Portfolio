@@ -20,6 +20,10 @@ export const translations = {
     education: {
       title: "Education",
     },
+    credentials: {
+      certifications: "Certifications",
+      languages: "Languages",
+    },
     skills: {
       title: "Skills",
     },
@@ -67,6 +71,10 @@ export const translations = {
     },
     education: {
       title: "Educación",
+    },
+    credentials: {
+      certifications: "Certificaciones",
+      languages: "Idiomas",
     },
     skills: {
       title: "Habilidades",

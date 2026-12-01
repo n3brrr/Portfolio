@@ -8,6 +8,7 @@ import { useI18n } from "@/i18n/provider";
 import Link from "next/link";
 import Markdown from "react-markdown";
 import ContactSection from "@/components/section/contact-section";
+import CredentialsSection from "@/components/section/credentials-section";
 import HackathonsSection from "@/components/section/hackathons-section";
 import ProjectsSection from "@/components/section/projects-section";
 import SkillsSection from "@/components/section/skills-section";
@@ -124,6 +125,9 @@ export default function HomeContent() {
             ))}
           </div>
         </div>
+      </section>
+      <section id="credentials">
+        <CredentialsSection />
       </section>
       <section id="skills">
         <SkillsSection />
