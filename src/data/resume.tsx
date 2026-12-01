@@ -70,12 +70,15 @@ export interface ProjectLink {
 
 export interface Project {
   title: string;
-  href: string;
-  dates: string;
+  /** Main link of the card. Omit when the project has no public page. */
+  href?: string;
+  dates?: string;
+  /** Small label next to the date, e.g. "Practice project". */
+  note?: string;
   description: string;
   technologies: readonly string[];
   links: readonly ProjectLink[];
-  image: string;
+  image?: string;
 }
 
 export interface Hackathon {
@@ -284,19 +287,55 @@ export const DATA_EN: ResumeData = {
   ],
   projects: [
     {
+      title: "RitualKiller",
+      href: "https://ritualkiller.vercel.app/",
+      dates: "2025",
+      description:
+        "Gamified habit tracker with streaks, rewards and challenges. All game logic lives server-side in SQL (10 migrations, 59 row-level-security policies, 2 Edge Functions), so the client can never grant itself rewards or permissions. A GitHub Actions pipeline runs format, type-check, lint, unit and database tests and build on every push. Includes a social feed, moderation, data export, i18n and accessibility.",
+      technologies: ["Vite.js", "TypeScript", "React", "Supabase", "PostgreSQL", "GitHub Actions", "TailwindCSS"],
+      links: [
+        {
+          type: "Website",
+          href: "https://ritualkiller.vercel.app/",
+          icon: <Icons.globe className="size-3" />,
+        },
+        {
+          type: "Source",
+          href: "https://github.com/n3brrr/RitualKiller",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+      image: "Preview-RitualKiller.webp",
+    },
+    {
+      title: "Transferir",
+      href: "https://github.com/n3brrr/transfer",
+      description:
+        "Peer-to-peer file transfer app: files go straight between browsers over WebRTC and never touch the server. A Node.js WebSocket signaling server handles connection setup, with rate limiting and tokens. Ships with Docker, Caddy and CI.",
+      technologies: ["React", "Node.js", "WebRTC", "WebSockets", "Docker", "Caddy"],
+      links: [
+        {
+          type: "Source",
+          href: "https://github.com/n3brrr/transfer",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+    },
+    {
+      title: "Homelab",
+      description:
+        "Two headless servers (Debian 13, Proxmox VE 9) running ~30 containerized services, including a self-hosted dev stack (Gitea, Woodpecker CI, Coolify, Mailpit) on a test VM. No open router ports: access only over Tailscale with automatic HTTPS (Caddy). Monitoring with Uptime Kuma and ntfy. Hardened after two security reviews (26 findings fixed).",
+      technologies: ["Debian 13", "Proxmox VE 9", "Docker", "Tailscale", "Caddy", "Uptime Kuma", "ntfy"],
+      links: [],
+    },
+    {
       title: "Aura Store",
       href: "https://aurastore-one.vercel.app/",
       dates: "2026",
+      note: "Practice project",
       description:
         "Aura Store is an e-commerce website for a fictional brand that sells spiritual products.",
-      technologies: [
-        "Vite.js",
-        "Typescript",
-        "React",
-        "Supabase",
-        "GSAP",
-        "TailwindCSS",
-      ],
+      technologies: ["Vite.js", "Typescript", "React", "Supabase", "GSAP", "TailwindCSS"],
       links: [
         {
           type: "Website",
@@ -315,6 +354,7 @@ export const DATA_EN: ResumeData = {
       title: "CineMaster",
       href: "https://cinemasters.vercel.app/",
       dates: "June 2025",
+      note: "Practice project",
       description:
         "CineMaster is a movie app that helps you find movies to watch.",
       technologies: ["Vite.js", "Typescript", "React", "TailwindCSS"],
@@ -336,6 +376,7 @@ export const DATA_EN: ResumeData = {
       title: "Terral Studio",
       href: "https://terral-studio.vercel.app/",
       dates: "2026",
+      note: "Practice project",
       description:
         "Terral Studio is a website for a fictional architecture studio based in Malaga, Spain.",
       technologies: ["Astro", "Typescript", "React", "TailwindCSS"],
@@ -352,33 +393,6 @@ export const DATA_EN: ResumeData = {
         },
       ],
       image: "Preview-TerralStudio.webp",
-    },
-    {
-      title: "RitualKiller",
-      href: "https://ritualkiller.vercel.app/",
-      dates: "2025",
-      description:
-        "RitualKiller is a gamified habit tracker that helps you build healthy habits through streaks, rewards, and challenges.",
-      technologies: [
-        "Vite.js",
-        "Typescript",
-        "React",
-        "Supabase",
-        "TailwindCSS",
-      ],
-      links: [
-        {
-          type: "Website",
-          href: "https://ritualkiller.vercel.app/",
-          icon: <Icons.globe className="size-3" />,
-        },
-        {
-          type: "Source",
-          href: "https://github.com/n3brrr/RitualKiller",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
-      image: "Preview-RitualKiller.webp",
     },
   ],
   hackathons: [
@@ -577,19 +591,55 @@ export const DATA_ES: ResumeData = {
   ],
   projects: [
     {
+      title: "RitualKiller",
+      href: "https://ritualkiller.vercel.app/",
+      dates: "2025",
+      description:
+        "Rastreador de hábitos gamificado con rachas, recompensas y desafíos. Toda la lógica del juego vive en el servidor, en SQL (10 migraciones, 59 políticas de seguridad a nivel de fila, 2 Edge Functions), así que el cliente nunca puede concederse recompensas ni permisos. Un pipeline de GitHub Actions ejecuta formato, tipos, lint, tests unitarios y de base de datos, y build en cada push. Incluye feed social, moderación, exportación de datos, i18n y accesibilidad.",
+      technologies: ["Vite.js", "TypeScript", "React", "Supabase", "PostgreSQL", "GitHub Actions", "TailwindCSS"],
+      links: [
+        {
+          type: "Sitio Web",
+          href: "https://ritualkiller.vercel.app/",
+          icon: <Icons.globe className="size-3" />,
+        },
+        {
+          type: "Código",
+          href: "https://github.com/n3brrr/RitualKiller",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+      image: "Preview-RitualKiller.webp",
+    },
+    {
+      title: "Transferir",
+      href: "https://github.com/n3brrr/transfer",
+      description:
+        "App de transferencia de archivos entre pares: los archivos van directamente entre navegadores por WebRTC y nunca pasan por el servidor. Un servidor de señalización WebSocket en Node.js gestiona el establecimiento de la conexión, con límite de peticiones y tokens. Incluye Docker, Caddy y CI.",
+      technologies: ["React", "Node.js", "WebRTC", "WebSockets", "Docker", "Caddy"],
+      links: [
+        {
+          type: "Código",
+          href: "https://github.com/n3brrr/transfer",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+    },
+    {
+      title: "Homelab",
+      description:
+        "Dos servidores sin pantalla (Debian 13, Proxmox VE 9) que ejecutan ~30 servicios en contenedores, incluido un stack de desarrollo autoalojado (Gitea, Woodpecker CI, Coolify, Mailpit) en una máquina virtual de pruebas. Sin puertos abiertos en el router: acceso solo por Tailscale con HTTPS automático (Caddy). Monitorización con Uptime Kuma y ntfy. Reforzado tras dos revisiones de seguridad (26 hallazgos corregidos).",
+      technologies: ["Debian 13", "Proxmox VE 9", "Docker", "Tailscale", "Caddy", "Uptime Kuma", "ntfy"],
+      links: [],
+    },
+    {
       title: "Aura Store",
       href: "https://aurastore-one.vercel.app/",
       dates: "2026",
+      note: "Proyecto de práctica",
       description:
         "Aura Store es una tienda online de una marca ficticia que vende productos espirituales.",
-      technologies: [
-        "Vite.js",
-        "Typescript",
-        "React",
-        "Supabase",
-        "GSAP",
-        "TailwindCSS",
-      ],
+      technologies: ["Vite.js", "Typescript", "React", "Supabase", "GSAP", "TailwindCSS"],
       links: [
         {
           type: "Sitio Web",
@@ -608,6 +658,7 @@ export const DATA_ES: ResumeData = {
       title: "CineMaster",
       href: "https://cinemasters.vercel.app/",
       dates: "junio 2025",
+      note: "Proyecto de práctica",
       description:
         "CineMaster es una aplicación de películas que te ayuda a encontrar qué ver.",
       technologies: ["Vite.js", "Typescript", "React", "TailwindCSS"],
@@ -629,6 +680,7 @@ export const DATA_ES: ResumeData = {
       title: "Terral Studio",
       href: "https://terral-studio.vercel.app/",
       dates: "2026",
+      note: "Proyecto de práctica",
       description:
         "Terral Studio es la web de un estudio de arquitectura ficticio con sede en Málaga, España.",
       technologies: ["Astro", "Typescript", "React", "TailwindCSS"],
@@ -645,33 +697,6 @@ export const DATA_ES: ResumeData = {
         },
       ],
       image: "Preview-TerralStudio.webp",
-    },
-    {
-      title: "RitualKiller",
-      href: "https://ritualkiller.vercel.app/",
-      dates: "2025",
-      description:
-        "RitualKiller es un rastreador de hábitos gamificado que te ayuda a crear hábitos saludables mediante rachas, recompensas y desafíos.",
-      technologies: [
-        "Vite.js",
-        "Typescript",
-        "React",
-        "Supabase",
-        "TailwindCSS",
-      ],
-      links: [
-        {
-          type: "Sitio Web",
-          href: "https://ritualkiller.vercel.app/",
-          icon: <Icons.globe className="size-3" />,
-        },
-        {
-          type: "Código",
-          href: "https://github.com/n3brrr/RitualKiller",
-          icon: <Icons.github className="size-3" />,
-        },
-      ],
-      image: "Preview-RitualKiller.webp",
     },
   ],
   hackathons: [

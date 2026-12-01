@@ -27,7 +27,7 @@ export const translations = {
       badge: "My Projects",
       title: "Check out my latest work",
       description:
-        "I've worked on a variety of projects, from simple websites to complex web applications. Here are a few of my favorites.",
+        "I've worked on a variety of projects, from simple websites to complex web applications and self-hosted infrastructure. Here are a few of my favorites.",
       open: "Open {title}",
     },
     hackathons: {
@@ -75,7 +75,7 @@ export const translations = {
       badge: "Mis Proyectos",
       title: "Descubre mis últimos trabajos",
       description:
-        "He trabajado en una gran variedad de proyectos, desde sitios web simples hasta aplicaciones web complejas. Aquí tienes algunos de mis favoritos.",
+        "He trabajado en una gran variedad de proyectos, desde sitios web simples hasta aplicaciones web complejas e infraestructura autoalojada. Aquí tienes algunos de mis favoritos.",
       open: "Abrir {title}",
     },
     hackathons: {
