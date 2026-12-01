@@ -8,19 +8,24 @@ import { Nodejs } from "@/components/ui/svgs/nodejs";
 import { Postgresql } from "@/components/ui/svgs/postgresql";
 import { Docker } from "@/components/ui/svgs/docker";
 import { Java } from "@/components/ui/svgs/java";
-import { Csharp } from "@/components/ui/svgs/csharp";
 import { Tailwind } from "@/components/ui/svgs/tailwind";
 import { Git } from "@/components/ui/svgs/git";
 import { Astro } from "@/components/ui/svgs/astro";
 import { MySQL } from "@/components/ui/svgs/mysql";
 import { MongoDB } from "@/components/ui/svgs/mongodb";
 import { Vite } from "@/components/ui/svgs/vite";
+import { Python } from "@/components/ui/svgs/python";
 
 type IconComponent = React.ComponentType<{ className?: string }>;
 
 export interface Skill {
   name: string;
-  icon: IconComponent;
+  icon?: IconComponent;
+}
+
+export interface SkillGroup {
+  title: string;
+  skills: readonly Skill[];
 }
 
 export interface Social {
@@ -90,7 +95,7 @@ export interface ResumeData {
   description: string;
   summary: string;
   avatarUrl: string;
-  skills: readonly Skill[];
+  skillGroups: readonly SkillGroup[];
   navbar: readonly { href: string; icon: IconComponent }[];
   contact: {
     email: string;
@@ -113,21 +118,65 @@ export const DATA_EN: ResumeData = {
     "Outside of work I run a small homelab of self-hosted services, and I'm a very active person who enjoys playing sports.",
   ].join("\n\n"),
   avatarUrl: "/me.webp",
-  skills: [
-    { name: "React", icon: ReactLight },
-    { name: "Next.js", icon: NextjsIconDark },
-    { name: "Typescript", icon: Typescript },
-    { name: "Tailwind", icon: Tailwind },
-    { name: "Node.js", icon: Nodejs },
-    { name: "Astro", icon: Astro },
-    { name: "Postgres", icon: Postgresql },
-    { name: "Git", icon: Git },
-    { name: "MySQL", icon: MySQL },
-    { name: "MongoDB", icon: MongoDB },
-    { name: "Docker", icon: Docker },
-    { name: "Java", icon: Java },
-    { name: "C++", icon: Csharp },
-    { name: "Vite", icon: Vite },
+  skillGroups: [
+    {
+      title: "Languages & frameworks",
+      skills: [
+        { name: "TypeScript", icon: Typescript },
+        { name: "JavaScript (ES6+)" },
+        { name: "React", icon: ReactLight },
+        { name: "Next.js", icon: NextjsIconDark },
+        { name: "Astro", icon: Astro },
+        { name: "Node.js", icon: Nodejs },
+        { name: "Laravel (PHP)" },
+        { name: "Python", icon: Python },
+        { name: "SQL" },
+        { name: "HTML5" },
+        { name: "CSS3" },
+        { name: "Tailwind CSS", icon: Tailwind },
+      ],
+    },
+    {
+      title: "Data & APIs",
+      skills: [
+        { name: "PostgreSQL", icon: Postgresql },
+        { name: "Supabase (RLS, Edge Functions)" },
+        { name: "REST APIs" },
+        { name: "WebSockets" },
+        { name: "WebRTC" },
+        { name: "Microsoft Graph API" },
+      ],
+    },
+    {
+      title: "DevOps & testing",
+      skills: [
+        { name: "Docker", icon: Docker },
+        { name: "GitHub Actions (CI/CD)" },
+        { name: "Vitest" },
+        { name: "Vercel" },
+        { name: "Cloudflare Pages" },
+        { name: "Caddy" },
+        { name: "Linux" },
+        { name: "Azure" },
+      ],
+    },
+    {
+      title: "Tools",
+      skills: [
+        { name: "Git", icon: Git },
+        { name: "Claude Code" },
+      ],
+    },
+    {
+      title: "Also worked with",
+      skills: [
+        { name: "MySQL", icon: MySQL },
+        { name: "MongoDB", icon: MongoDB },
+        { name: "Java", icon: Java },
+        { name: "C++" },
+        { name: "Vite", icon: Vite },
+      ],
+    },
   ],
   navbar: [{ href: "/", icon: HomeIcon }],
   contact: {
@@ -356,21 +405,65 @@ export const DATA_ES: ResumeData = {
     "Fuera del trabajo mantengo un pequeño homelab con servicios autoalojados, y soy una persona muy activa que disfruta haciendo deporte.",
   ].join("\n\n"),
   avatarUrl: "/me.webp",
-  skills: [
-    { name: "React", icon: ReactLight },
-    { name: "Next.js", icon: NextjsIconDark },
-    { name: "Typescript", icon: Typescript },
-    { name: "Tailwind", icon: Tailwind },
-    { name: "Node.js", icon: Nodejs },
-    { name: "Astro", icon: Astro },
-    { name: "Postgres", icon: Postgresql },
-    { name: "Git", icon: Git },
-    { name: "MySQL", icon: MySQL },
-    { name: "MongoDB", icon: MongoDB },
-    { name: "Docker", icon: Docker },
-    { name: "Java", icon: Java },
-    { name: "C++", icon: Csharp },
-    { name: "Vite", icon: Vite },
+  skillGroups: [
+    {
+      title: "Lenguajes y frameworks",
+      skills: [
+        { name: "TypeScript", icon: Typescript },
+        { name: "JavaScript (ES6+)" },
+        { name: "React", icon: ReactLight },
+        { name: "Next.js", icon: NextjsIconDark },
+        { name: "Astro", icon: Astro },
+        { name: "Node.js", icon: Nodejs },
+        { name: "Laravel (PHP)" },
+        { name: "Python", icon: Python },
+        { name: "SQL" },
+        { name: "HTML5" },
+        { name: "CSS3" },
+        { name: "Tailwind CSS", icon: Tailwind },
+      ],
+    },
+    {
+      title: "Datos y APIs",
+      skills: [
+        { name: "PostgreSQL", icon: Postgresql },
+        { name: "Supabase (RLS, Edge Functions)" },
+        { name: "REST APIs" },
+        { name: "WebSockets" },
+        { name: "WebRTC" },
+        { name: "Microsoft Graph API" },
+      ],
+    },
+    {
+      title: "DevOps y testing",
+      skills: [
+        { name: "Docker", icon: Docker },
+        { name: "GitHub Actions (CI/CD)" },
+        { name: "Vitest" },
+        { name: "Vercel" },
+        { name: "Cloudflare Pages" },
+        { name: "Caddy" },
+        { name: "Linux" },
+        { name: "Azure" },
+      ],
+    },
+    {
+      title: "Herramientas",
+      skills: [
+        { name: "Git", icon: Git },
+        { name: "Claude Code" },
+      ],
+    },
+    {
+      title: "También he trabajado con",
+      skills: [
+        { name: "MySQL", icon: MySQL },
+        { name: "MongoDB", icon: MongoDB },
+        { name: "Java", icon: Java },
+        { name: "C++" },
+        { name: "Vite", icon: Vite },
+      ],
+    },
   ],
   navbar: [{ href: "/", icon: HomeIcon }],
   contact: {
