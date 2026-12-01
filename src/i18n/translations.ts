@@ -9,6 +9,7 @@ export const translations = {
     },
     hero: {
       greeting: "Hi, I'm",
+      downloadCv: "Download CV",
     },
     about: {
       title: "About",
@@ -61,6 +62,7 @@ export const translations = {
     },
     hero: {
       greeting: "Hola, soy",
+      downloadCv: "Descargar CV (en inglés)",
     },
     about: {
       title: "Sobre mí",

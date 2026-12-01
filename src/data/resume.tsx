@@ -107,6 +107,8 @@ export interface ResumeData {
   initials: string;
   url: string;
   location: string;
+  availability: string;
+  cvUrl: string;
   description: string;
   summary: string;
   avatarUrl: string;
@@ -129,9 +131,13 @@ export const DATA_EN: ResumeData = {
   initials: "RT",
   url: "https://rubentorres.vercel.app",
   location: "Málaga, Spain · Remote (CET)",
-  description: "Full Stack Developer · React, TypeScript, Node.js",
+  availability: "Available immediately",
+  cvUrl: "/cv/Ruben-Torres-CV-en.pdf",
+  description: "Full Stack Developer · React, TypeScript, Laravel, Node.js",
   summary: [
     "Full Stack Developer (React, TypeScript, Node.js, PostgreSQL) who ships production software: an internal inventory app built inside a 200-person company's IT team and freelance sites that grew a client's traffic from ~100–200 to 5,000+ monthly visits. Builds with AI agents under close review and CI.",
+    "My systems background means I understand the full picture, from identity and devices to the UI people actually use. Sales experience taught me to listen to clients and explain technical work in plain terms.",
+    "I use AI every day, and I don't ship code I can't explain line by line. I'm moving toward AI engineering by building LLM-powered features.",
     "Outside of work I run a small homelab of self-hosted services, and I'm a very active person who enjoys playing sports.",
   ].join("\n\n"),
   avatarUrl: "/me.webp",
@@ -175,6 +181,16 @@ export const DATA_EN: ResumeData = {
         { name: "Caddy" },
         { name: "Linux" },
         { name: "Azure" },
+      ],
+    },
+    {
+      title: "Microsoft & systems",
+      skills: [
+        { name: "Microsoft 365" },
+        { name: "Entra ID" },
+        { name: "Intune" },
+        { name: "SAP Business One" },
+        { name: "PowerShell" },
       ],
     },
     {
@@ -251,6 +267,8 @@ export const DATA_EN: ResumeData = {
         "Laravel",
         "Docker",
         "Microsoft Graph API",
+        "Microsoft 365",
+        "SAP Business One",
         "Azure",
         "Python",
         "PowerShell",
@@ -267,6 +285,7 @@ export const DATA_EN: ResumeData = {
         "- First built in React and TypeScript, then migrated to Laravel to integrate it with the company intranet and meet its security requirements.",
         "- Replaced a spreadsheet that tracked only IMEI and serial numbers, cutting device lookups by up to ~20 minutes each; shipped with Docker after senior code review.",
         "- Systems work: migrated 150+ devices to Azure and Intune, automated imaging with Python and PowerShell (~3 h saved per machine) and helped respond to a ransomware incident.",
+        "- Provided IT support to end users.",
       ].join("\n"),
     },
     {
@@ -303,7 +322,7 @@ export const DATA_EN: ResumeData = {
     {
       name: "CS50's Introduction to AI with Python",
       issuer: "Harvard University (edX)",
-      date: "2026",
+      date: "July 2026",
       href: "https://cs50.harvard.edu/ai/",
     },
   ],
@@ -439,9 +458,13 @@ export const DATA_ES: ResumeData = {
   initials: "RT",
   url: "https://rubentorres.vercel.app",
   location: "Málaga, España · Remoto (CET)",
-  description: "Full Stack Developer · React, TypeScript, Node.js",
+  availability: "Disponibilidad inmediata",
+  cvUrl: "/cv/Ruben-Torres-CV-en.pdf",
+  description: "Full Stack Developer · React, TypeScript, Laravel, Node.js",
   summary: [
     "Full Stack Developer (React, TypeScript, Node.js, PostgreSQL) que despliega software en producción: una app interna de inventario dentro del equipo de IT de una empresa de unas 200 personas y webs freelance que llevaron el tráfico de un cliente de ~100–200 a más de 5.000 visitas mensuales. Trabaja con agentes de IA bajo revisión exhaustiva y CI.",
+    "Mi formación en sistemas me da una visión completa, desde la identidad y los dispositivos hasta la interfaz que usa la gente. La experiencia en ventas me enseñó a escuchar a los clientes y a explicar el trabajo técnico con palabras sencillas.",
+    "Uso la IA a diario y no entrego código que no sepa explicar línea a línea. Estoy evolucionando hacia la ingeniería de IA construyendo funcionalidades con LLM.",
     "Fuera del trabajo mantengo un pequeño homelab con servicios autoalojados, y soy una persona muy activa que disfruta haciendo deporte.",
   ].join("\n\n"),
   avatarUrl: "/me.webp",
@@ -485,6 +508,16 @@ export const DATA_ES: ResumeData = {
         { name: "Caddy" },
         { name: "Linux" },
         { name: "Azure" },
+      ],
+    },
+    {
+      title: "Microsoft y sistemas",
+      skills: [
+        { name: "Microsoft 365" },
+        { name: "Entra ID" },
+        { name: "Intune" },
+        { name: "SAP Business One" },
+        { name: "PowerShell" },
       ],
     },
     {
@@ -563,6 +596,8 @@ export const DATA_ES: ResumeData = {
         "Laravel",
         "Docker",
         "Microsoft Graph API",
+        "Microsoft 365",
+        "SAP Business One",
         "Azure",
         "Python",
         "PowerShell",
@@ -579,6 +614,7 @@ export const DATA_ES: ResumeData = {
         "- Primero la desarrollé en React y TypeScript y después la migré a Laravel para integrarla con la intranet de la empresa y cumplir sus requisitos de seguridad.",
         "- Sustituí una hoja de cálculo que solo registraba IMEI y números de serie, reduciendo hasta ~20 minutos cada búsqueda de dispositivo; la desplegué con Docker tras la revisión de código de un senior.",
         "- Trabajo de sistemas: migré más de 150 dispositivos a Azure e Intune, automaticé el imaging con Python y PowerShell (~3 h ahorradas por equipo) y ayudé a responder a un incidente de ransomware.",
+        "- Di soporte de IT a los usuarios finales.",
       ].join("\n"),
     },
     {
@@ -619,7 +655,7 @@ export const DATA_ES: ResumeData = {
     {
       name: "CS50's Introduction to AI with Python",
       issuer: "Harvard University (edX)",
-      date: "2026",
+      date: "julio 2026",
       href: "https://cs50.harvard.edu/ai/",
     },
   ],
