@@ -22,16 +22,54 @@ const geistMono = Geist_Mono({
   variable: "--font-mono",
 });
 
+const SITE_TITLE = `${DATA.name} · Full Stack Developer`;
+const SITE_DESCRIPTION =
+  "Full Stack Developer based in Málaga, Spain. React, TypeScript, Node.js and PostgreSQL: production apps, freelance websites and a self-hosted homelab.";
+
+const PERSON_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: DATA.name,
+  url: DATA.url,
+  image: new URL(DATA.avatarUrl, DATA.url).toString(),
+  jobTitle: "Full Stack Developer",
+  description: SITE_DESCRIPTION,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Málaga",
+    addressCountry: "ES",
+  },
+  knowsLanguage: ["en", "es"],
+  knowsAbout: [
+    "React",
+    "TypeScript",
+    "Node.js",
+    "PostgreSQL",
+    "Next.js",
+    "Astro",
+    "Laravel",
+    "Docker",
+  ],
+  alumniOf: [
+    { "@type": "EducationalOrganization", name: "CESUR" },
+    { "@type": "EducationalOrganization", name: "MEDAC" },
+  ],
+  sameAs: [
+    DATA.contact.social.GitHub.url,
+    DATA.contact.social.LinkedIn.url,
+  ],
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
   title: {
-    default: DATA.name,
+    default: SITE_TITLE,
     template: `%s | ${DATA.name}`,
   },
-  description: DATA.description,
+  description: SITE_DESCRIPTION,
   openGraph: {
-    title: `${DATA.name}`,
-    description: DATA.description,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     url: DATA.url,
     siteName: `${DATA.name}`,
     locale: "en_US",
@@ -49,7 +87,8 @@ export const metadata: Metadata = {
     },
   },
   twitter: {
-    title: `${DATA.name}`,
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     card: "summary_large_image",
   },
   verification: {
@@ -72,6 +111,12 @@ export default function RootLayout({
           geistMono.variable,
         )}
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(PERSON_JSON_LD).replace(/</g, "\\u003c"),
+          }}
+        />
         <ThemeProvider attribute="class" defaultTheme="light">
           <I18nProvider>
             <TooltipProvider delayDuration={0}>

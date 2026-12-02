@@ -5,7 +5,7 @@ import { useI18n } from "@/i18n/provider";
 import { cn } from "@/lib/utils";
 
 export function LanguageToggle({ className }: { className?: string }) {
-  const { locale, toggleLocale } = useI18n();
+  const { locale, t, toggleLocale } = useI18n();
 
   // Show the *other* language code on hover? For clarity we show current locale
   return (
@@ -18,8 +18,8 @@ export function LanguageToggle({ className }: { className?: string }) {
         className
       )}
       onClick={toggleLocale}
-      aria-label={locale === "en" ? "Switch to Spanish" : "Cambiar a inglés"}
-      title={locale === "en" ? "Switch to Spanish" : "Cambiar a inglés"}
+      aria-label={t.nav.switchTo}
+      title={t.nav.switchTo}
     >
       <span className="flex items-center justify-center font-bold tracking-widest text-[11px] leading-none select-none">
         {locale.toUpperCase()}
