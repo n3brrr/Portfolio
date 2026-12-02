@@ -37,7 +37,7 @@ export default function Navbar() {
                 sideOffset={8}
                 className="rounded-xl bg-primary text-primary-foreground px-4 py-2 text-sm shadow-[0_10px_40px_-10px_rgba(0,0,0,0.3)] dark:shadow-[0_10px_40px_-10px_rgba(0,0,0,0.5)]"
               >
-                <p>{item.label}</p>
+                <p>{t.nav.home}</p>
                 <TooltipArrow className="fill-primary" />
               </TooltipContent>
             </Tooltip>
@@ -49,11 +49,11 @@ export default function Navbar() {
         />
         {Object.entries(data.contact.social)
           .filter(([_, social]) => social.navbar)
-          .map(([name, social], index) => {
+          .map(([key, social], index) => {
             const isExternal = social.url.startsWith("http");
             const IconComponent = social.icon;
             return (
-              <Tooltip key={`social-${name}-${index}`}>
+              <Tooltip key={`social-${key}-${index}`}>
                 <TooltipTrigger asChild>
                   <a
                     href={social.url}
@@ -70,7 +70,7 @@ export default function Navbar() {
                   sideOffset={8}
                   className="rounded-xl bg-primary text-primary-foreground px-4 py-2 text-sm shadow-[0_10px_40px_-10px_rgba(0,0,0,0.3)] dark:shadow-[0_10px_40px_-10px_rgba(0,0,0,0.5)]"
                 >
-                  <p>{name}</p>
+                  <p>{social.name}</p>
                   <TooltipArrow className="fill-primary" />
                 </TooltipContent>
               </Tooltip>
