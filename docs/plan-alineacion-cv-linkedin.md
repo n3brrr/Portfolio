@@ -1,24 +1,59 @@
 # Plan: alinear el portfolio con el CV y LinkedIn
 
-Fecha: 2026-12-01 · Estado: propuesta, sin cambios aplicados al código
+Fecha: 2026-12-01 · Estado: PR #7 y PR #8 fusionados en `main`; tres commits posteriores pendientes de un PR nuevo; quedan los puntos de "Qué queda por hacer"
 
-## Estado de la implementación (2026-12-01)
+## Dónde lo dejé (2026-12-01)
 
-Rama `feat/align-portfolio-with-cv`. Hecho: sección 4.1 (titular y ubicación), 4.2 (resumen del CV y una línea personal), 4.4 (experiencia), 4.5 (proyectos), 4.6 (skills), 4.7 (educación, certificaciones e idiomas), 4.8, 4.9 (parcial), 5.1 y 5.2 (parcial).
+- **Rama:** `feat/align-portfolio-with-cv`, subida a GitHub.
+- **Fusionados en `main`:** PR #7 (CI, `bb78412`) y PR #8 (`a1e8759`, 2026-12-01 21:26).
+- **Pendiente de fusionar:** `a0cdb7d`, `ff6f5e4` y `71caaa7` se subieron a la rama después de fusionar #8, así que no están en `main`. Se abre un PR nuevo desde esta rama hacia `main`.
+- **Último commit:** `71caaa7`. No existe la rama `dev`; el repo trabaja con ramas cortas hacia `main`.
+- **Verificado en local** sobre el estado final: `tsc`, `pnpm run lint` (0 errores) y `pnpm run build`; contenido renderizado, título, descripción, JSON-LD, `robots.txt`, `sitemap.xml` y la imagen OG.
+- **No verificado:** el aspecto en un navegador (botón de CV y hero, versión en español, modo oscuro, móvil).
 
-Pendiente y por qué:
+### Hecho
 
-| Pendiente | Motivo |
+| Commit | Contenido |
 |---|---|
-| Botón de CV descargable | El PDF incluye el teléfono y el repo es público; falta decidir si se publica |
-| Teléfono | Se eliminó del bundle (estaba incompleto y sin uso); no se muestra |
-| Trayectoria y párrafo sobre la etapa en ventas | Faltan los datos (sección 8, punto 2) |
-| Disponibilidad en el hero | Falta decidir el mensaje |
-| Rutas `/en` y `/es` | Cambio de arquitectura; se hace en un PR aparte |
-| Contraste con LinkedIn | LinkedIn bloquea la lectura automática; falta su texto |
-| Logos de DBR y Freelance | Sin archivos; se muestran las iniciales |
-| Webs freelance reales como proyectos | Falta permiso de los clientes |
-| `content/*.mdx` de plantilla | Limpieza opcional, no aplicada |
+| `a4f24aa` | Bugs de i18n, textos hardcodeados, `mailto` roto, teléfono eliminado de los datos, typos |
+| `0ad60cd` | Perfil, experiencia (Freelance, DBR, Sector Alarm) y educación según el CV |
+| `6770cc9` | Skills agrupadas, con las anteriores en "También he trabajado con" |
+| `2a9572b` | Proyectos: RitualKiller reescrito, Transferir y Homelab nuevos, los demás como proyectos de práctica |
+| `5ac8cab` | Certificaciones e idiomas |
+| `6e1dd33` | SEO: metadatos, JSON-LD, sitemap y robots |
+| `a0cdb7d` (PR nuevo, sin fusionar) | Contexto de LinkedIn (Laravel, disponibilidad, ventas, IA, skills de Microsoft) y CV descargable sin teléfono |
+| `1354b16`, `285a28d` | README y plan (en #8) |
+| `ff6f5e4`, `71caaa7` (PR nuevo, sin fusionar) | Decisión "CV primero" y este plan |
+
+### Decisiones tomadas
+
+- Cuando el CV y LinkedIn discrepan, gana el CV. Por eso se quitó el certificado de Codecademy (el CV solo lista CS50 AI).
+- Sector Alarm se mantiene tal como estaba (mayo – octubre 2024).
+- El teléfono no se publica en ningún sitio, porque el repo es público.
+- El nombre lleva tilde ("Rubén"), como en el CV.
+- Los proyectos ficticios se mantienen, etiquetados como proyectos de práctica.
+
+## Qué queda por hacer
+
+| Pendiente | Quién | Notas |
+|---|---|---|
+| Revisar el sitio tras fusionar el PR nuevo | Rubén | Hero, botón de CV, español, modo oscuro y móvil |
+| Fusionar el PR nuevo (`a0cdb7d`..`71caaa7`) | Rubén | Con merge commit; después sincronizar la rama de trabajo con `main` |
+| Cambios en LinkedIn | Rubén | Fechas, número de webs, nivel de inglés, tildes y erratas exactas de la sección 6 |
+| Fechas reales de Sector Alarm | Rubén | Portfolio: may. – oct. 2024; LinkedIn: may. 2024 – feb. 2025 |
+| URL de Seragro S.C.A. y permiso del cliente | Rubén | Para añadir la web freelance como proyecto |
+| CV en español | Rubén aporta el contenido | Hoy el sitio en español enlaza el PDF en inglés. Ver nota técnica abajo |
+| Rutas `/en` y `/es` | PR aparte | SEO por idioma: `generateMetadata`, `hreflang` y `lang` en servidor; es el cambio más grande |
+| Logos de DBR y Freelance | Rubén | Sin archivos; se muestran las iniciales |
+| Imagen OG con el avatar vacío en local | Por investigar | Carga `me.webp` desde la URL de producción; no se tocó ese código y no se ha comprobado en producción |
+| Sección de trayectoria (línea de tiempo) | Opcional | El contexto de ventas ya está en "Sobre mí" |
+| Borrar `content/*.mdx` de plantilla | Opcional | Siete artículos con autor "John Doe" que ninguna ruta usa |
+
+### Notas técnicas para retomar
+
+- Gestor de paquetes: **pnpm**. El repo también trae `package-lock.json`, pero no se debe usar npm.
+- Para repetir el PDF sin teléfono (por ejemplo, el CV en español): se hizo con PyMuPDF, borrando la línea de contacto con una redacción real y volviéndola a escribir sin el teléfono (Calibri, porque la fuente embebida no tiene mapeo Unicode). Hay que comprobar después que el número no está en el texto extraído ni en el contenido de la página. Los scripts estaban en el directorio temporal de la sesión y no se guardaron en el repo.
+- Hay un documento de Docs vacío (solo esquema) creado al principio: https://claude.ai/artifact/4EED661NjJdWXNkSUe1EYv. Se puede borrar.
 
 ## 1. Objetivo y principios
 
@@ -180,16 +215,37 @@ Hoy los metadatos, la imagen OG y `<html lang="en">` son solo inglés, y el idio
 
 ## 6. Lado LinkedIn
 
-### Checklist para contrastar (pendiente de leer el perfil)
-- El titular coincide con "Full Stack Developer · React, TypeScript, Node.js".
-- DBR Automation figura con los dos cargos y las mismas fechas.
-- Si Sector Alarm está en LinkedIn y no en el CV (o al revés).
-- Ubicación y disponibilidad ("Málaga · Remote CET").
-- Skills destacadas frente a las del CV.
-- Si CS50 AI aparece en Licencias y certificaciones.
-- Si el enlace al portfolio es `rubentorres.vercel.app`.
-- Proyectos destacados (RitualKiller, Transferir).
-- Idioma del perfil y redacción de "Acerca de".
+### Contraste con el perfil real (texto pegado el 2026-12-01)
+
+**Decisión (2026-12-01):** cuando el CV y LinkedIn discrepan, gana el CV. Sector Alarm se queda en el portfolio tal como está (mayo – octubre 2024), aunque el CV no lo mencione.
+
+Lo que LinkedIn aporta y ya está en el portfolio: titular con Laravel, disponibilidad inmediata, la etapa en ventas, el uso diario de IA con revisión, el contexto de sistemas, las skills de Microsoft (Entra ID, Microsoft 365, SAP Business One) y la fecha de emisión de CS50 AI.
+
+**Qué cambiar en LinkedIn para que coincida con el CV** (el portfolio ya sigue el CV):
+
+| Dato | LinkedIn hoy | Debe decir (CV) |
+|---|---|---|
+| Inicio como freelance | mar. 2026 | may. 2026 (el propio "Acerca de" ya dice "since May") |
+| Webs freelance entregadas | 3 | 2 (B2B y barbería), en "Acerca de" y en la experiencia |
+| Prácticas en DBR | ene. – mar. 2026 | abr. – jun. 2026 |
+| Junior IT en DBR | mar. – nov. 2026 | jun. – nov. 2026 |
+| Inglés | Competencia profesional completa | Competencia profesional |
+| Nombre | Ruben Torres | Rubén Torres |
+| Certificados | 4 | El CV solo lista CS50 AI; el portfolio también |
+
+Sector Alarm: LinkedIn dice may. 2024 – feb. 2025 y el portfolio may. – oct. 2024. El CV no lo recoge, así que no hay regla que lo resuelva; conviene que las dos fuentes digan lo mismo.
+
+**Erratas exactas en LinkedIn** (según el texto pegado):
+
+1. Experiencia, Sector Alarm: "Security Analys" debe ser "Security Analyst".
+2. Destacado, GitHub: "Here you can see all the proyects I have realiced and I am in progress." Tiene tres fallos: "proyects" (projects), "realiced" (built o realized) y "I am in progress" (la frase no tiene sentido). Propuesta: "Here you can see all the projects I have built and the ones I'm working on."
+3. Idiomas: "Ingles" debe ser "Inglés" (falta la tilde).
+4. Nombre y titular: "Ruben" debe ser "Rubén" (falta la tilde).
+5. "Acerca de" frente a Experiencia: el texto dice "since May" y la experiencia dice "mar. de 2026".
+
+**Inconsistencias de idioma** (no son erratas): Destacado, Portfolio está en español ("Aquí podrás ver mis creaciones profesionales.") en un perfil escrito en inglés. La formación de Cesur mezcla idiomas ("Desarrollo de aplicaciones web, Web/Multimedia Management and Webmaster"); es el campo estándar de LinkedIn y se puede editar.
+
+**Aún sin reflejar en el portfolio:** el sitio de Seragro S.C.A. (exportación agroalimentaria), que LinkedIn muestra como trabajo freelance. Hace falta su URL y confirmar con el cliente que se puede mostrar.
 
 ### Mejoras derivadas del análisis RankedIn (2026-11-14)
 - Puntuaciones más bajas: engagement 7/100, contenido 20/100, credibilidad 48/100 (total 43/100).
@@ -210,10 +266,10 @@ Verificación: `npm run lint` y `npm run build` (el CI ya los ejecuta), revisió
 
 ## 8. Decisiones y datos pendientes
 
-1. **Texto de LinkedIn** (titular, "Acerca de", experiencia) o export en ZIP, para la comparación real.
-2. **Etapa en ventas:** dónde, cuánto tiempo y qué aprendiste.
-3. **Disponibilidad:** ¿buscas trabajo o estás abierto a proyectos freelance?
-4. **Teléfono público:** sí o no (recomendación: no).
-5. **Rutas `/en` y `/es`** o solo metadatos mínimos (recomendación: rutas).
-6. **Skills que no están en el CV** (MySQL, MongoDB, Java, C++, Vite): ¿se mantienen?
-7. **Webs freelance reales:** ¿los clientes permiten mostrarlas?
+Resuelto el 2026-12-01: gana el CV; Sector Alarm se mantiene; CV descargable sí, teléfono no.
+
+1. **Webs freelance:** URL del sitio de Seragro S.C.A. y permiso de los clientes para mostrarlas como proyectos.
+2. **CV en español:** crear una versión en español del PDF para el sitio en español.
+3. **Sector Alarm:** confirmar las fechas reales (portfolio: may. – oct. 2024; LinkedIn: may. 2024 – feb. 2025).
+4. **Rutas `/en` y `/es`** o solo metadatos mínimos (recomendación: rutas).
+5. **Cambios en LinkedIn** de la sección 6.

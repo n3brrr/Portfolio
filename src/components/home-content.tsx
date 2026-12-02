@@ -4,6 +4,7 @@
 import BlurFade from "@/components/magicui/blur-fade";
 import BlurFadeText from "@/components/magicui/blur-fade-text";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
 import { useI18n } from "@/i18n/provider";
 import Link from "next/link";
 import Markdown from "react-markdown";
@@ -13,7 +14,7 @@ import HackathonsSection from "@/components/section/hackathons-section";
 import ProjectsSection from "@/components/section/projects-section";
 import SkillsSection from "@/components/section/skills-section";
 import WorkSection from "@/components/section/work-section";
-import { ArrowUpRight, MapPin } from "lucide-react";
+import { ArrowUpRight, Download, MapPin } from "lucide-react";
 
 const BLUR_FADE_DELAY = 0.04;
 
@@ -42,6 +43,23 @@ export default function HomeContent() {
                   <MapPin className="size-4" aria-hidden />
                   {data.location}
                 </p>
+              </BlurFade>
+              <BlurFade delay={BLUR_FADE_DELAY * 2.5}>
+                <p className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <span
+                    className="size-2 rounded-full bg-emerald-500"
+                    aria-hidden
+                  />
+                  {data.availability}
+                </p>
+              </BlurFade>
+              <BlurFade delay={BLUR_FADE_DELAY * 3}>
+                <Button asChild variant="outline" size="sm" className="mt-2 w-fit gap-2">
+                  <a href={data.cvUrl} download>
+                    <Download className="size-4" aria-hidden />
+                    {t.hero.downloadCv}
+                  </a>
+                </Button>
               </BlurFade>
             </div>
             <BlurFade delay={BLUR_FADE_DELAY} className="order-1 md:order-2">
