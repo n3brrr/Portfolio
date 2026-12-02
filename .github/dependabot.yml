@@ -2,6 +2,7 @@ version: 2
 updates:
   # Minor and patch updates are grouped by theme, so each theme gets one PR.
   # Major updates are not grouped: each one gets its own PR to review on its own.
+  # Dependabot's "npm" ecosystem is the one that handles pnpm projects; it updates pnpm-lock.yaml only.
   - package-ecosystem: npm
     directory: /
     schedule:
