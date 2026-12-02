@@ -1,16 +1,17 @@
 # Plan: alinear el portfolio con el CV y LinkedIn
 
-Fecha: 2026-12-01 · Estado: implementado en el PR #8, pendiente de revisión y merge; quedan los puntos de "Qué queda por hacer"
+Fecha: 2026-12-01 · Estado: PR #7 y PR #8 fusionados en `main`; tres commits posteriores pendientes de un PR nuevo; quedan los puntos de "Qué queda por hacer"
 
 ## Dónde lo dejé (2026-12-01)
 
-- **Rama:** `feat/align-portfolio-with-cv`, subida a GitHub. **PR:** #8 hacia `main`.
-- **Dependencia:** la rama cuelga de `ci/github-workflows` (PR #7). Hay que fusionar #7 antes que #8, porque `main` no pasa `pnpm run lint` sin el arreglo de `provider.tsx` que lleva #7. No existe la rama `dev`; el repo trabaja con ramas cortas hacia `main`.
-- **Último commit:** `ff6f5e4`. El CI y Vercel pasaron en la primera tanda de commits; el último push no se había comprobado al cerrar.
+- **Rama:** `feat/align-portfolio-with-cv`, subida a GitHub.
+- **Fusionados en `main`:** PR #7 (CI, `bb78412`) y PR #8 (`a1e8759`, 2026-12-01 21:26).
+- **Pendiente de fusionar:** `a0cdb7d`, `ff6f5e4` y `71caaa7` se subieron a la rama después de fusionar #8, así que no están en `main`. Se abre un PR nuevo desde esta rama hacia `main`.
+- **Último commit:** `71caaa7`. No existe la rama `dev`; el repo trabaja con ramas cortas hacia `main`.
 - **Verificado en local** sobre el estado final: `tsc`, `pnpm run lint` (0 errores) y `pnpm run build`; contenido renderizado, título, descripción, JSON-LD, `robots.txt`, `sitemap.xml` y la imagen OG.
 - **No verificado:** el aspecto en un navegador (botón de CV y hero, versión en español, modo oscuro, móvil).
 
-### Hecho en el PR #8
+### Hecho
 
 | Commit | Contenido |
 |---|---|
@@ -20,8 +21,9 @@ Fecha: 2026-12-01 · Estado: implementado en el PR #8, pendiente de revisión y 
 | `2a9572b` | Proyectos: RitualKiller reescrito, Transferir y Homelab nuevos, los demás como proyectos de práctica |
 | `5ac8cab` | Certificaciones e idiomas |
 | `6e1dd33` | SEO: metadatos, JSON-LD, sitemap y robots |
-| `a0cdb7d` | Contexto de LinkedIn (Laravel, disponibilidad, ventas, IA, skills de Microsoft) y CV descargable sin teléfono |
-| `1354b16`, `285a28d`, `ff6f5e4` | README y este plan |
+| `a0cdb7d` (PR nuevo, sin fusionar) | Contexto de LinkedIn (Laravel, disponibilidad, ventas, IA, skills de Microsoft) y CV descargable sin teléfono |
+| `1354b16`, `285a28d` | README y plan (en #8) |
+| `ff6f5e4`, `71caaa7` (PR nuevo, sin fusionar) | Decisión "CV primero" y este plan |
 
 ### Decisiones tomadas
 
@@ -35,8 +37,8 @@ Fecha: 2026-12-01 · Estado: implementado en el PR #8, pendiente de revisión y 
 
 | Pendiente | Quién | Notas |
 |---|---|---|
-| Revisar la vista previa de Vercel del PR #8 | Rubén | Hero, botón de CV, español, modo oscuro y móvil |
-| Fusionar #7 y después #8 | Rubén | Con merge commit; después sincronizar la rama de trabajo con `main` |
+| Revisar el sitio tras fusionar el PR nuevo | Rubén | Hero, botón de CV, español, modo oscuro y móvil |
+| Fusionar el PR nuevo (`a0cdb7d`..`71caaa7`) | Rubén | Con merge commit; después sincronizar la rama de trabajo con `main` |
 | Cambios en LinkedIn | Rubén | Fechas, número de webs, nivel de inglés, tildes y erratas exactas de la sección 6 |
 | Fechas reales de Sector Alarm | Rubén | Portfolio: may. – oct. 2024; LinkedIn: may. 2024 – feb. 2025 |
 | URL de Seragro S.C.A. y permiso del cliente | Rubén | Para añadir la web freelance como proyecto |
