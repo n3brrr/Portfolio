@@ -1,13 +1,76 @@
 version: 2
 updates:
+  # Minor and patch updates are grouped by theme, so each theme gets one PR.
+  # Major updates are not grouped: each one gets its own PR to review on its own.
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: weekly
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 10
     commit-message:
       prefix: chore
       include: scope
+    groups:
+      react-and-next:
+        patterns:
+          - "react"
+          - "react-dom"
+          - "next"
+          - "eslint-config-next"
+          - "@types/react"
+          - "@types/react-dom"
+        update-types:
+          - minor
+          - patch
+      tailwind:
+        patterns:
+          - "tailwindcss"
+          - "@tailwindcss/*"
+          - "tailwind-merge"
+          - "tailwindcss-animate"
+          - "tw-animate-css"
+          - "postcss"
+        update-types:
+          - minor
+          - patch
+      content-pipeline:
+        patterns:
+          - "content-collections"
+          - "@content-collections/*"
+          - "shiki"
+          - "rehype-pretty-code"
+          - "remark-gfm"
+          - "react-markdown"
+        update-types:
+          - minor
+          - patch
+      ui-libraries:
+        patterns:
+          - "@radix-ui/*"
+          - "lucide-react"
+          - "motion"
+          - "lenis"
+          - "next-themes"
+          - "class-variance-authority"
+          - "clsx"
+        update-types:
+          - minor
+          - patch
+      tooling:
+        patterns:
+          - "eslint"
+          - "typescript"
+          - "@types/node"
+          - "zod"
+        update-types:
+          - minor
+          - patch
+      other-minor-and-patch:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
 
   - package-ecosystem: github-actions
     directory: /
@@ -17,3 +80,7 @@ updates:
     commit-message:
       prefix: ci
       include: scope
+    groups:
+      github-actions:
+        patterns:
+          - "*"
