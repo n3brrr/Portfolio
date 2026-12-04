@@ -51,7 +51,7 @@ Fecha: 2026-12-01 · Estado: PR #7 y PR #8 fusionados en `main`; tres commits po
 
 ### Notas técnicas para retomar
 
-- Gestor de paquetes: **pnpm**. El repo también trae `package-lock.json`, pero no se debe usar npm.
+- Gestor de paquetes: **pnpm**. El lockfile es solo `pnpm-lock.yaml`; `package-lock.json` se eliminó.
 - Para repetir el PDF sin teléfono (por ejemplo, el CV en español): se hizo con PyMuPDF, borrando la línea de contacto con una redacción real y volviéndola a escribir sin el teléfono (Calibri, porque la fuente embebida no tiene mapeo Unicode). Hay que comprobar después que el número no está en el texto extraído ni en el contenido de la página. Los scripts estaban en el directorio temporal de la sesión y no se guardaron en el repo.
 - Hay un documento de Docs vacío (solo esquema) creado al principio: https://claude.ai/artifact/4EED661NjJdWXNkSUe1EYv. Se puede borrar.
 
@@ -262,7 +262,7 @@ Sector Alarm: LinkedIn dice may. 2024 – feb. 2025 y el portfolio may. – oct.
 5. `feat(sections)`: certificaciones, idiomas, trayectoria y CV descargable.
 6. `feat(seo)`: metadatos, JSON-LD, sitemap y, si se elige, rutas por idioma.
 
-Verificación: `npm run lint` y `npm run build` (el CI ya los ejecuta), revisión visual en ES y EN, modo claro y oscuro, móvil, y comprobar que los PDFs descargan.
+Verificación: `pnpm run lint` y `pnpm run build` (el CI ya los ejecuta), revisión visual en ES y EN, modo claro y oscuro, móvil, y comprobar que los PDFs descargan.
 
 ## 8. Decisiones y datos pendientes
 
