@@ -47,6 +47,20 @@ export const translations = {
       prefix: "Want to chat? Just",
       link: "send me an email",
     },
+    diagrams: {
+      transfer: {
+        alt: "Two browsers connect through a signaling server, then send the file directly to each other",
+        server: "Signaling server",
+        handshake: "only to connect",
+        direct: "file goes direct · WebRTC",
+        peerA: "Browser A",
+        peerB: "Browser B",
+      },
+      homelab: {
+        alt: "Private access through Tailscale to two servers running containerized services",
+        caption: "~30 containers · no open ports",
+      },
+    },
     notFound: {
       title: "Page Not Found",
       description:
@@ -99,6 +113,20 @@ export const translations = {
       title: "Ponte en Contacto",
       prefix: "¿Quieres charlar? Solo",
       link: "envíame un email",
+    },
+    diagrams: {
+      transfer: {
+        alt: "Dos navegadores se conectan a través de un servidor de señalización y después se envían el archivo directamente",
+        server: "Señalización",
+        handshake: "solo para conectar",
+        direct: "archivo directo · WebRTC",
+        peerA: "Navegador A",
+        peerB: "Navegador B",
+      },
+      homelab: {
+        alt: "Acceso privado por Tailscale a dos servidores que ejecutan servicios en contenedores",
+        caption: "~30 contenedores · sin puertos abiertos",
+      },
     },
     notFound: {
       title: "Página no encontrada",
