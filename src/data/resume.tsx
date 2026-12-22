@@ -91,6 +91,8 @@ export interface Project {
   technologies: readonly string[];
   links: readonly ProjectLink[];
   image?: string;
+  /** Animated diagram shown when there is no screenshot. */
+  visual?: "transfer" | "homelab";
 }
 
 export interface Hackathon {
@@ -354,6 +356,7 @@ export const DATA_EN: ResumeData = {
     },
     {
       title: "Transferir",
+      visual: "transfer",
       href: "https://github.com/n3brrr/transfer",
       description:
         "Peer-to-peer file transfer app: files go straight between browsers over WebRTC and never touch the server. A Node.js WebSocket signaling server handles connection setup, with rate limiting and tokens. Ships with Docker, Caddy and CI.",
@@ -368,6 +371,7 @@ export const DATA_EN: ResumeData = {
     },
     {
       title: "Homelab",
+      visual: "homelab",
       description:
         "Two headless servers (Debian 13, Proxmox VE 9) running ~30 containerized services, including a self-hosted dev stack (Gitea, Woodpecker CI, Coolify, Mailpit) on a test VM. No open router ports: access only over Tailscale with automatic HTTPS (Caddy). Monitoring with Uptime Kuma and ntfy. Hardened after two security reviews (26 findings fixed).",
       technologies: ["Debian 13", "Proxmox VE 9", "Docker", "Tailscale", "Caddy", "Uptime Kuma", "ntfy"],
@@ -687,6 +691,7 @@ export const DATA_ES: ResumeData = {
     },
     {
       title: "Transferir",
+      visual: "transfer",
       href: "https://github.com/n3brrr/transfer",
       description:
         "App de transferencia de archivos entre pares: los archivos van directamente entre navegadores por WebRTC y nunca pasan por el servidor. Un servidor de señalización WebSocket en Node.js gestiona el establecimiento de la conexión, con límite de peticiones y tokens. Incluye Docker, Caddy y CI.",
@@ -701,6 +706,7 @@ export const DATA_ES: ResumeData = {
     },
     {
       title: "Homelab",
+      visual: "homelab",
       description:
         "Dos servidores sin pantalla (Debian 13, Proxmox VE 9) que ejecutan ~30 servicios en contenedores, incluido un stack de desarrollo autoalojado (Gitea, Woodpecker CI, Coolify, Mailpit) en una máquina virtual de pruebas. Sin puertos abiertos en el router: acceso solo por Tailscale con HTTPS automático (Caddy). Monitorización con Uptime Kuma y ntfy. Reforzado tras dos revisiones de seguridad (26 hallazgos corregidos).",
       technologies: ["Debian 13", "Proxmox VE 9", "Docker", "Tailscale", "Caddy", "Uptime Kuma", "ntfy"],
