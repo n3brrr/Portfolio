@@ -297,7 +297,7 @@ export const DATA_EN: ResumeData = {
       company: "Sector Alarm",
       href: "https://sectoralarm.es/",
       location: "Málaga, Spain",
-      logoUrl: "SectorAlarm-logo.webp",
+      logoUrl: "/SectorAlarm-logo.webp",
       badges: [],
       roles: [
         { title: "Security Analyst", start: "May 2024", end: "October 2024" },
@@ -310,7 +310,7 @@ export const DATA_EN: ResumeData = {
       school: "Cesur",
       href: "https://cesurformacion.com/",
       degree: "Associate-level degree in Web Application Development",
-      logoUrl: "cesur-logo.webp",
+      logoUrl: "/cesur-logo.webp",
       start: "2024",
       end: "2026",
     },
@@ -318,7 +318,7 @@ export const DATA_EN: ResumeData = {
       school: "Medac",
       href: "https://medac.es",
       degree: "Vocational diploma in IT Systems and Networks",
-      logoUrl: "medac-logo.webp",
+      logoUrl: "/medac-logo.webp",
       start: "2022",
       end: "2024",
     },
@@ -356,7 +356,7 @@ export const DATA_EN: ResumeData = {
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "Preview-RitualKiller.webp",
+      image: "/Preview-RitualKiller.webp",
     },
     {
       title: "Kairos",
@@ -373,7 +373,7 @@ export const DATA_EN: ResumeData = {
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "Preview-Kairos.webp",
+      image: "/Preview-Kairos.webp",
     },
     {
       title: "Transferir",
@@ -437,7 +437,7 @@ export const DATA_EN: ResumeData = {
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "Preview-AuraStore.webp",
+      image: "/Preview-AuraStore.webp",
     },
     {
       title: "CineMaster",
@@ -459,7 +459,7 @@ export const DATA_EN: ResumeData = {
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "Preview-Cinemaster.webp",
+      image: "/Preview-Cinemaster.webp",
     },
     {
       title: "Terral Studio",
@@ -481,7 +481,7 @@ export const DATA_EN: ResumeData = {
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "Preview-TerralStudio.webp",
+      image: "/Preview-TerralStudio.webp",
     },
   ],
   hackathons: [
@@ -491,7 +491,7 @@ export const DATA_EN: ResumeData = {
       location: "Malaga, Spain",
       description:
         "Developed a web application which helped people to find shelters of animals in Spain.",
-      image: "Hackaton1-organizator.webp",
+      image: "/Hackaton1-organizator.webp",
       links: [],
     },
   ],
@@ -665,7 +665,7 @@ export const DATA_ES: ResumeData = {
       company: "Sector Alarm",
       href: "https://sectoralarm.es/",
       location: "Málaga, España",
-      logoUrl: "SectorAlarm-logo.webp",
+      logoUrl: "/SectorAlarm-logo.webp",
       badges: [],
       roles: [
         {
@@ -682,7 +682,7 @@ export const DATA_ES: ResumeData = {
       school: "Cesur",
       href: "https://cesurformacion.com/",
       degree: "Técnico Superior en Desarrollo de Aplicaciones Web",
-      logoUrl: "cesur-logo.webp",
+      logoUrl: "/cesur-logo.webp",
       start: "2024",
       end: "2026",
     },
@@ -690,7 +690,7 @@ export const DATA_ES: ResumeData = {
       school: "Medac",
       href: "https://medac.es",
       degree: "Técnico en Sistemas Microinformáticos y Redes",
-      logoUrl: "medac-logo.webp",
+      logoUrl: "/medac-logo.webp",
       start: "2022",
       end: "2024",
     },
@@ -728,7 +728,7 @@ export const DATA_ES: ResumeData = {
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "Preview-RitualKiller.webp",
+      image: "/Preview-RitualKiller.webp",
     },
     {
       title: "Kairos",
@@ -745,7 +745,7 @@ export const DATA_ES: ResumeData = {
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "Preview-Kairos.webp",
+      image: "/Preview-Kairos.webp",
     },
     {
       title: "Transferir",
@@ -809,7 +809,7 @@ export const DATA_ES: ResumeData = {
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "Preview-AuraStore.webp",
+      image: "/Preview-AuraStore.webp",
     },
     {
       title: "CineMaster",
@@ -831,7 +831,7 @@ export const DATA_ES: ResumeData = {
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "Preview-Cinemaster.webp",
+      image: "/Preview-Cinemaster.webp",
     },
     {
       title: "Terral Studio",
@@ -853,7 +853,7 @@ export const DATA_ES: ResumeData = {
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "Preview-TerralStudio.webp",
+      image: "/Preview-TerralStudio.webp",
     },
   ],
   hackathons: [
@@ -863,7 +863,7 @@ export const DATA_ES: ResumeData = {
       location: "Málaga, España",
       description:
         "Desarrollamos una aplicación web que ayudaba a la gente a encontrar refugios de animales en España.",
-      image: "Hackaton1-organizator.webp",
+      image: "/Hackaton1-organizator.webp",
       links: [],
     },
   ],

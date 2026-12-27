@@ -56,9 +56,13 @@ async function check(url) {
 
 let broken = 0;
 for (const [path, file] of assets) {
-  if (!existsSync(join("public", path))) {
+  // Without the leading slash the file is looked up under the current page (/projects/...).
+  const reason = !path.startsWith("/")
+    ? "must start with /"
+    : !existsSync(join("public", path)) && "missing file";
+  if (reason) {
     broken++;
-    console.error(`BROKEN  public/${path} (missing file) in ${file}`);
+    console.error(`BROKEN  ${path} (${reason}) in ${file}`);
   }
 }
 
