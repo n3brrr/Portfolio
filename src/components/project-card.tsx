@@ -8,6 +8,10 @@ import Link from "next/link";
 import { useState } from "react";
 import Markdown from "react-markdown";
 import { useI18n } from "@/i18n/provider";
+import { HomelabDiagram } from "@/components/diagrams/homelab-diagram";
+import { TransferDiagram } from "@/components/diagrams/transfer-diagram";
+
+const DIAGRAMS = { transfer: TransferDiagram, homelab: HomelabDiagram };
 
 function ProjectImage({ src, alt }: { src: string; alt: string }) {
   const [imageError, setImageError] = useState(false);
@@ -41,6 +45,7 @@ interface Props {
   tags: readonly string[];
   image?: string;
   video?: string;
+  visual?: keyof typeof DIAGRAMS;
   links?: readonly ProjectLinkItem[];
   className?: string;
 }
@@ -84,12 +89,14 @@ export function ProjectCard({
   tags,
   image,
   video,
+  visual,
   links,
   className,
 }: Props) {
   const { t } = useI18n();
   const hasMedia = Boolean(video || image);
   const hasLinks = Boolean(links && links.length > 0);
+  const Diagram = !hasMedia && visual ? DIAGRAMS[visual] : null;
 
   const media = video ? (
     <video
@@ -112,6 +119,7 @@ export function ProjectCard({
         className
       )}
     >
+      {Diagram && <Diagram />}
       {hasMedia && (
         <div className="relative shrink-0">
           {href ? (
