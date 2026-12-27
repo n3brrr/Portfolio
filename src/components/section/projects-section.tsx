@@ -45,6 +45,8 @@ export default function ProjectsSection() {
                                 title={project.title}
                                 description={project.description}
                                 dates={project.dates}
+                                note={project.note}
+                                caseStudy={project.caseStudy}
                                 tags={project.technologies}
                                 image={project.image}
                                 visual={project.visual}

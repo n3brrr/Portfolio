@@ -34,12 +34,22 @@ export const translations = {
       description:
         "I've worked on a variety of projects, from simple websites to complex web applications and self-hosted infrastructure. Here are a few of my favorites.",
       open: "Open {title}",
+      caseStudy: "Read the case study",
+    },
+    caseStudy: {
+      label: "Case study",
+      problem: "The problem",
+      decisions: "Decisions",
+      result: "The result",
+      change: "What I would change",
+      back: "Back to projects",
+      source: "Source code",
     },
     hackathons: {
-      badge: "Hackathons",
+      badge: "Hackathon",
       title: "I like building things",
       description:
-        "During my time studying, I took part in hackathons, where people from around the country come together and build incredible things in 2-3 days. It was eye-opening to see the endless possibilities brought to life by a group of motivated and passionate individuals.",
+        "While studying I took part in a hackathon, where people come together to build something useful in a few days. It was eye-opening to see how much a small, motivated group can get done.",
     },
     contact: {
       badge: "Contact",
@@ -101,12 +111,22 @@ export const translations = {
       description:
         "He trabajado en una gran variedad de proyectos, desde sitios web simples hasta aplicaciones web complejas e infraestructura autoalojada. Aquí tienes algunos de mis favoritos.",
       open: "Abrir {title}",
+      caseStudy: "Leer el caso de estudio",
+    },
+    caseStudy: {
+      label: "Caso de estudio",
+      problem: "El problema",
+      decisions: "Decisiones",
+      result: "El resultado",
+      change: "Qué cambiaría",
+      back: "Volver a proyectos",
+      source: "Código fuente",
     },
     hackathons: {
-      badge: "Hackathones",
+      badge: "Hackathon",
       title: "Me gusta construir cosas",
       description:
-        "Durante mis estudios, participé en hackathones, donde gente de todo el país se reúne para construir cosas increíbles en 2-3 días. Fue revelador ver las infinitas posibilidades que cobraban vida gracias a un grupo de personas motivadas y apasionadas.",
+        "Durante mis estudios participé en un hackathon, donde la gente se reúne para construir algo útil en pocos días. Fue revelador ver todo lo que puede sacar adelante un grupo pequeño y motivado.",
     },
     contact: {
       badge: "Contacto",
