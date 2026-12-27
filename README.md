@@ -83,7 +83,7 @@ flowchart LR
 ### Requirements
 
 - Node.js 20.9 or later (Next.js 16 requirement)
-- [pnpm](https://pnpm.io/)
+- [pnpm](https://pnpm.io/), latest version (`pnpm self-update`). It is not pinned: CI and Vercel always use the newest one
 
 ### Installation
 
@@ -122,7 +122,7 @@ pnpm dev   # http://localhost:3000
 
 ### Vercel
 
-The project is designed for Vercel: import the repository in the Vercel dashboard and Next.js is detected automatically. No environment variables are required.
+The project is designed for Vercel: import the repository in the Vercel dashboard and Next.js is detected automatically. No environment variables are required. `vercel.json` makes Vercel install with the latest pnpm.
 
 ## Security
 
