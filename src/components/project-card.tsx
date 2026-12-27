@@ -7,6 +7,7 @@ import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import Markdown from "react-markdown";
+import type { CaseStudySlug } from "@/data/case-studies";
 import { useI18n } from "@/i18n/provider";
 import { HomelabDiagram } from "@/components/diagrams/homelab-diagram";
 import { TransferDiagram } from "@/components/diagrams/transfer-diagram";
@@ -47,6 +48,7 @@ interface Props {
   video?: string;
   visual?: keyof typeof DIAGRAMS;
   links?: readonly ProjectLinkItem[];
+  caseStudy?: CaseStudySlug;
   className?: string;
 }
 
@@ -91,6 +93,7 @@ export function ProjectCard({
   video,
   visual,
   links,
+  caseStudy,
   className,
 }: Props) {
   const { t } = useI18n();
@@ -174,6 +177,15 @@ export function ProjectCard({
         <div className="text-xs flex-1 prose max-w-full text-pretty font-sans leading-relaxed text-muted-foreground dark:prose-invert">
           <Markdown>{description}</Markdown>
         </div>
+        {caseStudy && (
+          <Link
+            href={`/projects/${caseStudy}`}
+            className="w-fit text-xs font-medium underline underline-offset-4 hover:text-muted-foreground"
+          >
+            {t.projects.caseStudy}
+            <span className="sr-only">: {title}</span>
+          </Link>
+        )}
         {!hasMedia && hasLinks && <LinkBadges links={links!} />}
         {tags && tags.length > 0 && (
           <div className="flex flex-wrap gap-1 mt-auto">

@@ -101,6 +101,7 @@ pnpm dev   # http://localhost:3000
 | Personal details, experience, certifications, languages, projects, hackathons, skills, contact            | `src/data/resume.tsx` (`DATA_EN` and `DATA_ES` versions)                               |
 | UI strings                                                                                                 | `src/i18n/translations.ts`                                                             |
 | Available languages                                                                                        | `src/i18n/config.ts`                                                                   |
+| Case studies (`/projects/<slug>`)                                                                          | `src/data/case-studies.ts`                                                             |
 | Articles                                                                                                   | `content/*.mdx`                                                                        |
 | Images, fonts and logos                                                                                    | `public/`                                                                              |
 | Metadata and public URL                                                                                    | `src/app/layout.tsx` and the `url` field in `src/data/resume.tsx`                      |
@@ -115,6 +116,7 @@ pnpm dev   # http://localhost:3000
 | `pnpm start`    | Serves the production build.                               |
 | `pnpm lint`     | ESLint with the Next.js configuration.                     |
 | `pnpm lint:fix` | ESLint, automatically fixing what it can.                  |
+| `pnpm check:links` | Fails if a link or an image used by the site is broken. CI runs it on every pull request and every Monday. |
 
 ## Deployment
 

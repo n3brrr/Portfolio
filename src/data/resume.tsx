@@ -1,5 +1,6 @@
 import React from "react";
 import { Icons } from "@/components/icons";
+import type { CaseStudySlug } from "@/data/case-studies";
 import { HomeIcon } from "lucide-react";
 import { ReactLight } from "@/components/ui/svgs/reactLight";
 import { NextjsIconDark } from "@/components/ui/svgs/nextjsIconDark";
@@ -85,6 +86,8 @@ export interface Project {
   /** Main link of the card. Omit when the project has no public page. */
   href?: string;
   dates?: string;
+  /** Slug of its case study in src/data/case-studies.ts. */
+  caseStudy?: CaseStudySlug;
   /** Small label next to the date, e.g. "Practice project". */
   note?: string;
   description: string;
@@ -294,7 +297,7 @@ export const DATA_EN: ResumeData = {
       company: "Sector Alarm",
       href: "https://sectoralarm.es/",
       location: "Málaga, Spain",
-      logoUrl: "SectorAlarm-logo.webp",
+      logoUrl: "/SectorAlarm-logo.webp",
       badges: [],
       roles: [
         { title: "Security Analyst", start: "May 2024", end: "October 2024" },
@@ -307,7 +310,7 @@ export const DATA_EN: ResumeData = {
       school: "Cesur",
       href: "https://cesurformacion.com/",
       degree: "Associate-level degree in Web Application Development",
-      logoUrl: "cesur-logo.webp",
+      logoUrl: "/cesur-logo.webp",
       start: "2024",
       end: "2026",
     },
@@ -315,7 +318,7 @@ export const DATA_EN: ResumeData = {
       school: "Medac",
       href: "https://medac.es",
       degree: "Vocational diploma in IT Systems and Networks",
-      logoUrl: "medac-logo.webp",
+      logoUrl: "/medac-logo.webp",
       start: "2022",
       end: "2024",
     },
@@ -335,8 +338,9 @@ export const DATA_EN: ResumeData = {
   projects: [
     {
       title: "RitualKiller",
+      caseStudy: "ritualkiller",
       href: "https://ritualkiller.vercel.app/",
-      dates: "2025",
+      dates: "January 2026",
       description:
         "Gamified habit tracker with streaks, rewards and challenges. All game logic lives server-side in SQL (10 migrations, 59 row-level-security policies, 2 Edge Functions), so the client can never grant itself rewards or permissions. A GitHub Actions pipeline runs format, type-check, lint, unit and database tests and build on every push. Includes a social feed, moderation, data export, i18n and accessibility.",
       technologies: ["Vite.js", "TypeScript", "React", "Supabase", "PostgreSQL", "GitHub Actions", "TailwindCSS"],
@@ -352,10 +356,28 @@ export const DATA_EN: ResumeData = {
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "Preview-RitualKiller.webp",
+      image: "/Preview-RitualKiller.webp",
+    },
+    {
+      title: "Kairos",
+      caseStudy: "kairos",
+      href: "https://github.com/n3brrr/Kairos",
+      dates: "November 2026",
+      description:
+        "A local task board for one person and their Claude Code agents. Agents connect over MCP, take tasks and attach evidence, but only a human can approve. Every rule lives in one pure domain layer and every change lands in an append-only, hash-chained history.",
+      technologies: ["Python", "FastAPI", "SQLite", "React", "TypeScript", "MCP", "Docker"],
+      links: [
+        {
+          type: "Source",
+          href: "https://github.com/n3brrr/Kairos",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+      image: "/Preview-Kairos.webp",
     },
     {
       title: "Transferir",
+      caseStudy: "transferir",
       visual: "transfer",
       href: "https://github.com/n3brrr/transfer",
       description:
@@ -378,13 +400,31 @@ export const DATA_EN: ResumeData = {
       links: [],
     },
     {
+      title: "B2B agri-food exporter",
+      dates: "2026",
+      note: "Client work",
+      description:
+        "Multilingual website for an agri-food export company, owned from requirements to delivery. After the relaunch, monthly traffic went from ~100–200 to 5,000+ visits and brought in more sales inquiries.",
+      technologies: ["React", "TypeScript", "Tailwind CSS"],
+      links: [],
+    },
+    {
+      title: "Neighborhood barbershop",
+      dates: "2026",
+      note: "Client work",
+      description:
+        "Website for a classic barbershop in Málaga, built for local search: a page per service, structured data and all business details in a single source. Static HTML, with React only where there is interaction, and cookie-free analytics.",
+      technologies: ["Astro", "React", "TypeScript", "Tailwind CSS", "Cloudflare Pages"],
+      links: [],
+    },
+    {
       title: "Aura Store",
       href: "https://aurastore-one.vercel.app/",
       dates: "2026",
       note: "Practice project",
       description:
-        "Aura Store is an e-commerce website for a fictional brand that sells spiritual products.",
-      technologies: ["Vite.js", "Typescript", "React", "Supabase", "GSAP", "TailwindCSS"],
+        "Static storefront for a fictional clothing brand: a seasonal shop grid, a product viewer that tilts in 3D and a specification sheet. Built with Astro, so only the interactive parts load JavaScript.",
+      technologies: ["Astro", "TypeScript", "React", "GSAP", "TailwindCSS"],
       links: [
         {
           type: "Website",
@@ -393,16 +433,16 @@ export const DATA_EN: ResumeData = {
         },
         {
           type: "Source",
-          href: "https://github.com/n3brrr/AuraStore",
+          href: "https://github.com/n3brrr/Aura-Store",
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "Preview-AuraStore.webp",
+      image: "/Preview-AuraStore.webp",
     },
     {
       title: "CineMaster",
       href: "https://cinemasters.vercel.app/",
-      dates: "June 2025",
+      dates: "February 2026",
       note: "Practice project",
       description:
         "CineMaster is a movie app that helps you find movies to watch.",
@@ -419,7 +459,7 @@ export const DATA_EN: ResumeData = {
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "Preview-Cinemaster.webp",
+      image: "/Preview-Cinemaster.webp",
     },
     {
       title: "Terral Studio",
@@ -441,7 +481,7 @@ export const DATA_EN: ResumeData = {
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "Preview-TerralStudio.webp",
+      image: "/Preview-TerralStudio.webp",
     },
   ],
   hackathons: [
@@ -451,7 +491,7 @@ export const DATA_EN: ResumeData = {
       location: "Malaga, Spain",
       description:
         "Developed a web application which helped people to find shelters of animals in Spain.",
-      image: "Hackaton1-organizator.webp",
+      image: "/Hackaton1-organizator.webp",
       links: [],
     },
   ],
@@ -625,7 +665,7 @@ export const DATA_ES: ResumeData = {
       company: "Sector Alarm",
       href: "https://sectoralarm.es/",
       location: "Málaga, España",
-      logoUrl: "SectorAlarm-logo.webp",
+      logoUrl: "/SectorAlarm-logo.webp",
       badges: [],
       roles: [
         {
@@ -642,7 +682,7 @@ export const DATA_ES: ResumeData = {
       school: "Cesur",
       href: "https://cesurformacion.com/",
       degree: "Técnico Superior en Desarrollo de Aplicaciones Web",
-      logoUrl: "cesur-logo.webp",
+      logoUrl: "/cesur-logo.webp",
       start: "2024",
       end: "2026",
     },
@@ -650,7 +690,7 @@ export const DATA_ES: ResumeData = {
       school: "Medac",
       href: "https://medac.es",
       degree: "Técnico en Sistemas Microinformáticos y Redes",
-      logoUrl: "medac-logo.webp",
+      logoUrl: "/medac-logo.webp",
       start: "2022",
       end: "2024",
     },
@@ -670,8 +710,9 @@ export const DATA_ES: ResumeData = {
   projects: [
     {
       title: "RitualKiller",
+      caseStudy: "ritualkiller",
       href: "https://ritualkiller.vercel.app/",
-      dates: "2025",
+      dates: "enero 2026",
       description:
         "Rastreador de hábitos gamificado con rachas, recompensas y desafíos. Toda la lógica del juego vive en el servidor, en SQL (10 migraciones, 59 políticas de seguridad a nivel de fila, 2 Edge Functions), así que el cliente nunca puede concederse recompensas ni permisos. Un pipeline de GitHub Actions ejecuta formato, tipos, lint, tests unitarios y de base de datos, y build en cada push. Incluye feed social, moderación, exportación de datos, i18n y accesibilidad.",
       technologies: ["Vite.js", "TypeScript", "React", "Supabase", "PostgreSQL", "GitHub Actions", "TailwindCSS"],
@@ -687,10 +728,28 @@ export const DATA_ES: ResumeData = {
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "Preview-RitualKiller.webp",
+      image: "/Preview-RitualKiller.webp",
+    },
+    {
+      title: "Kairos",
+      caseStudy: "kairos",
+      href: "https://github.com/n3brrr/Kairos",
+      dates: "noviembre 2026",
+      description:
+        "Tablero de tareas local para una persona y sus agentes de Claude Code. Los agentes se conectan por MCP, toman tareas y adjuntan evidencias, pero solo una persona puede aprobar. Todas las reglas viven en una única capa de dominio pura y cada cambio queda en un historial inmutable encadenado por hash.",
+      technologies: ["Python", "FastAPI", "SQLite", "React", "TypeScript", "MCP", "Docker"],
+      links: [
+        {
+          type: "Código",
+          href: "https://github.com/n3brrr/Kairos",
+          icon: <Icons.github className="size-3" />,
+        },
+      ],
+      image: "/Preview-Kairos.webp",
     },
     {
       title: "Transferir",
+      caseStudy: "transferir",
       visual: "transfer",
       href: "https://github.com/n3brrr/transfer",
       description:
@@ -713,13 +772,31 @@ export const DATA_ES: ResumeData = {
       links: [],
     },
     {
+      title: "Exportadora agroalimentaria B2B",
+      dates: "2026",
+      note: "Trabajo para cliente",
+      description:
+        "Web multilingüe para una empresa de exportación agroalimentaria, a mi cargo desde los requisitos hasta la entrega. Tras el relanzamiento, el tráfico mensual pasó de ~100–200 a más de 5.000 visitas y llegaron más consultas comerciales.",
+      technologies: ["React", "TypeScript", "Tailwind CSS"],
+      links: [],
+    },
+    {
+      title: "Barbería de barrio",
+      dates: "2026",
+      note: "Trabajo para cliente",
+      description:
+        "Web de una barbería clásica de Málaga, pensada para la búsqueda local: una página por servicio, datos estructurados y todos los datos del negocio en una única fuente. HTML estático, con React solo donde hay interacción, y analítica sin cookies.",
+      technologies: ["Astro", "React", "TypeScript", "Tailwind CSS", "Cloudflare Pages"],
+      links: [],
+    },
+    {
       title: "Aura Store",
       href: "https://aurastore-one.vercel.app/",
       dates: "2026",
       note: "Proyecto de práctica",
       description:
-        "Aura Store es una tienda online de una marca ficticia que vende productos espirituales.",
-      technologies: ["Vite.js", "Typescript", "React", "Supabase", "GSAP", "TailwindCSS"],
+        "Escaparate estático de una marca de ropa ficticia: catálogo de temporada, visor de producto con inclinación 3D y ficha técnica. Hecho con Astro, así que solo cargan JavaScript las partes interactivas.",
+      technologies: ["Astro", "TypeScript", "React", "GSAP", "TailwindCSS"],
       links: [
         {
           type: "Sitio Web",
@@ -728,16 +805,16 @@ export const DATA_ES: ResumeData = {
         },
         {
           type: "Código",
-          href: "https://github.com/n3brrr/AuraStore",
+          href: "https://github.com/n3brrr/Aura-Store",
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "Preview-AuraStore.webp",
+      image: "/Preview-AuraStore.webp",
     },
     {
       title: "CineMaster",
       href: "https://cinemasters.vercel.app/",
-      dates: "junio 2025",
+      dates: "febrero 2026",
       note: "Proyecto de práctica",
       description:
         "CineMaster es una aplicación de películas que te ayuda a encontrar qué ver.",
@@ -754,7 +831,7 @@ export const DATA_ES: ResumeData = {
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "Preview-Cinemaster.webp",
+      image: "/Preview-Cinemaster.webp",
     },
     {
       title: "Terral Studio",
@@ -776,7 +853,7 @@ export const DATA_ES: ResumeData = {
           icon: <Icons.github className="size-3" />,
         },
       ],
-      image: "Preview-TerralStudio.webp",
+      image: "/Preview-TerralStudio.webp",
     },
   ],
   hackathons: [
@@ -786,7 +863,7 @@ export const DATA_ES: ResumeData = {
       location: "Málaga, España",
       description:
         "Desarrollamos una aplicación web que ayudaba a la gente a encontrar refugios de animales en España.",
-      image: "Hackaton1-organizator.webp",
+      image: "/Hackaton1-organizator.webp",
       links: [],
     },
   ],
